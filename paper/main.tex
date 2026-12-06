@@ -6,7 +6,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath}
-\usepackage{url}
+\usepackage[hyphens]{url}
 \usepackage{xcolor}
 \usepackage{microtype}
 \graphicspath{{figures/}}
@@ -102,7 +102,7 @@ Every autoscaling run submits 24 jobs as three bursts of eight. The eight jobs o
 
 \textbf{E1c: longer quiet time between bursts.} With a 240\,s gap, neither KEDA mode actually reached zero replicas before the next burst arrived, so E1b was not a fair test of scale-to-zero. E1c keeps the four modes, the bursts and the replica cap and varies only the gap: 240, 480 and 900\,s. Three reps were run at 240\,s (the E1b runs) and two reps at each of 480 and 900\,s. The expectation is simple. For fixed, three pods are on throughout, so a longer gap means more seconds of three idle pods and the bill should grow in proportion. For hpa, one pod remains during idle time, so the bill should grow more slowly. For the KEDA modes, the pods are gone during idle time; the bill only counts the seconds pods are actually working, which are the same whatever the gap, so the bill should stay flat. Queue wait should not depend on the gap at all, because it is set by how quickly pods come up when a burst lands, not by how long it was quiet before.
 
-\textbf{E1d, part 1: cold start and a warm standby.} When KEDA has scaled to zero and a burst arrives, nobody is there; a new pod has to start, and it needs a few seconds before it can take its first job. E1d asks how much that adds to queue wait, and whether keeping one pod always on recovers it. Two things were varied in a grid: a simulated start-up delay of 0, 10 or 30\,s (the worker sleeps that long before its first pop), and \code{minReplicaCount} of 0 or 1, six configurations in all. Mode was held at keda-inflight only, with three bursts of eight jobs, a 240\,s gap and at most three pods. Each configuration was run three times. The reason to expect a small standby benefit is arithmetic: a burst is eight jobs, the standby pod takes one of them immediately, and the other seven still wait for two more pods to start. One run (delay 0, minReplicas 0, rep 1) lost a job when a pod was terminated while still holding it; it was excluded from the analysis and kept under \code{\_pilot-lost-job-draining-pod-r1}.
+\textbf{E1d, part 1: cold start and a warm standby.} When KEDA has scaled to zero and a burst arrives, nobody is there; a new pod has to start, and it needs a few seconds before it can take its first job. E1d asks how much that adds to queue wait, and whether keeping one pod always on recovers it. Two things were varied in a grid: a simulated start-up delay of 0, 10 or 30\,s (the worker sleeps that long before its first pop), and \code{minReplicaCount} of 0 or 1, six configurations in all. Mode was held at keda-inflight only, with three bursts of eight jobs, a 240\,s gap and at most three pods. Each configuration was run three times. The reason to expect a small standby benefit is arithmetic: a burst is eight jobs, the standby pod takes one of them immediately, and the other seven still wait for two more pods to start. One run (delay 0, minReplicas 0, rep 1) lost a job when a pod was terminated while still holding it; it was excluded from the analysis and kept under \path{_pilot-lost-job-draining-pod-r1}.
 
 \textbf{E1d, part 2: KEDA cooldown.} After the queue empties, KEDA waits \code{cooldownPeriod} seconds before scaling down. Waiting longer keeps pods available if more work arrives soon, but idle pods cost money. Only \code{cooldownPeriod} was varied: 60, 180 and 300\,s. Mode was held at keda-inflight, with three bursts of eight jobs, at most three pods, and a 900\,s gap. The gap matters: a first attempt at 240\,s gaps was uninformative, because the next burst arrived before a 300\,s cooldown had even finished, and all three settings looked the same. The gap must be longer than the longest cooldown or the setting cannot show. Two reps were run per setting. This sweep had to be run three times; the first two attempts were contaminated by state left behind by the delivery experiments (Section~\ref{sec:repl}).
 
@@ -118,7 +118,7 @@ Every autoscaling run submits 24 jobs as three bursts of eight. The eight jobs o
 
 \textbf{Replicates.} Each autoscaling run takes 20 to 35 minutes. We used three reps where a result was being discovered and two where it was being confirmed; after three, the medians stopped moving, and the two-rep sweeps agree within 2 to 3\%. The delivery experiments with a random fault used eight canary reps for the reason given above.
 
-\textbf{Contaminated runs are kept.} The cooldown sweep was run three times. The first attempt at 240\,s gaps was uninformative. The second, at 900\,s, was contaminated by Flagger primary pods and 500\,m CPU requests left behind by E2. The third was contaminated by the flaky worker image that E2b's bad releases had left in the Deployment spec: Flagger's rollback scales the canary to zero but does not restore the image, so a quarter to nearly half of the jobs in each run were injected failures. That was found from a raw \code{results.jsonl} record, not from a summary. All contaminated runs are kept under \code{results/\_contaminated-*}, with the directory name stating what went wrong. The E1 harness now resets every piece of state the delivery experiments touch (Flagger objects, CPU requests, the image), verifies the image before each run, records it in \code{meta.json}, and exits with a \code{CONTAMINATED} marker if any job in an autoscaling run ends in error.
+\textbf{Contaminated runs are kept.} The cooldown sweep was run three times. The first attempt at 240\,s gaps was uninformative. The second, at 900\,s, was contaminated by Flagger primary pods and 500\,m CPU requests left behind by E2. The third was contaminated by the flaky worker image that E2b's bad releases had left in the Deployment spec: Flagger's rollback scales the canary to zero but does not restore the image, so a quarter to nearly half of the jobs in each run were injected failures. That was found from a raw \code{results.jsonl} record, not from a summary. All contaminated runs are kept under \path{results/_contaminated-*}, with the directory name stating what went wrong. The E1 harness now resets every piece of state the delivery experiments touch (Flagger objects, CPU requests, the image), verifies the image before each run, records it in \code{meta.json}, and exits with a \code{CONTAMINATED} marker if any job in an autoscaling run ends in error.
 
 \textbf{Node drift.}\label{sec:drift} The E1c runs on 5~November measured keda-inflight at 900\,s gaps at 1683 replica-seconds with a job median of about 69\,s. The cooldown sweep on 18~November measured the same configuration at 2062 replica-seconds with jobs taking 74 to 76\,s, 23\% higher. Two explanations were possible: the worker image had changed between the two dates (0.1.1 then, 0.2.2 now), or the virtual machine itself had become slower. We ran the 5~November image again on 18~November: 2122 replica-seconds, job median 76.9\,s, matching the 18~November numbers and not the 5~November ones. Both images give the same result on the same night, so the difference is the node. The node idles at 4\% CPU, so it is not the monitoring stack; it is the shared cloud host underneath, which we cannot control. To check whether the headline result survives this, fixed and keda-inflight were run again, one rep each, on the same night at 900\,s gaps: 6033 and 2001 replica-seconds, a 67\% saving, against 72\% on 5~November. The ratio between modes is stable even though the absolute numbers moved. The consequence is a rule we follow throughout: a replica-seconds value on its own has no meaning; every comparison in this paper is between runs made on the same night, in the same experiment directory.
 
@@ -183,12 +183,12 @@ keda-inflight & 1605 & 1635 & 1683\\
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{e1_gap_sweep.pdf}
-\caption{Replica-seconds against idle gap for the four scaling modes (E1b, E1c). Fixed and HPA grow with idle time; both KEDA modes are flat once scale-to-zero completes.}
+\includegraphics[width=0.85\textwidth]{e1_gap_sweep.pdf}
+\caption{Replica-seconds (left) and p95 queue wait (right) against idle gap for the four scaling modes (E1b, E1c). Fixed and HPA cost grows with idle time; both KEDA modes are flat once scale-to-zero completes; p95 is independent of the gap for every mode.}
 \label{fig:gap}
-\end{figure}
+\end{figure*}
 
 \subsection{Cold start and warm standby (E1d part 1)}
 Fig.~\ref{fig:startup} plots p95 queue wait against simulated start-up delay for \code{minReplicaCount} 0 and 1. The delay lands on the tail almost one-for-one: relative to no delay, p95 rises by about 7\,s at a 10\,s delay and by about 30\,s at a 30\,s delay. Keeping one replica warm recovers only 3 to 5\,s of that at every delay. The reason is arithmetic: a burst is eight jobs, the standby takes one immediately, and the other seven still wait for two further pods to start. For bursty work of this shape a warm standby pays for idle capacity throughout every gap in exchange for improving one job per burst.
@@ -218,12 +218,12 @@ cooldownPeriod & Replica-s (r1 / r2) & Mean & p95 (r1 / r2, s)\\
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{e1d_cooldown.pdf}
+\includegraphics[width=0.85\textwidth]{e1d_cooldown.pdf}
 \caption{Replica-seconds (left) and p95 queue wait (right) against KEDA \code{cooldownPeriod} at 900\,s gaps (E1d part 2). The slope corresponds to one lingering pod per burst, not three.}
 \label{fig:cooldown}
-\end{figure}
+\end{figure*}
 
 \subsection{Rollout under a fully failing release (E2)}
 Table~\ref{tab:e2} gives three runs per cell at a 100\% fault rate. With identical automated detection the canary saves no jobs. The watchdog's two 30\,s checks fire as fast as Flagger's, so both strategies lose the jobs that fail before detection, about five at one job per 20\,s. The canary removes the bad image later (Flagger's own steps add about 90\,s) and adds about five minutes to every good release, because six 30\,s checks plus initialisation and promotion run even when nothing is wrong. A canary's value cannot lie in this regime; it must lie where detection is not immediate.
@@ -250,12 +250,12 @@ With the MetricTemplate changed to the absolute error count, the canary rolled b
 
 Run~3 promoted. Its first failure came at +338\,s, after the analysis had ended; during the six iterations the canary pod processed ten jobs and none failed, an outcome with probability $0.7^{10}\approx2.8\%$ under a 30\% fault. Across the eight runs the canary processed between 5 and 10 jobs during analysis, so the per-release probability of missing the fault ranged from 17\% to 3\%, and one miss in eight is unremarkable (about 20\%). With the metric correct, the remaining limit is sampling: a canary that observes $N$ jobs misses a fault of rate $f$ with probability $(1-f)^N$, and for minute-long jobs a three-minute analysis yields $N$ of 5 to 10. Reducing the miss probability requires a longer analysis or more traffic to the canary, each of which costs what the canary was meant to save.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{e2_delivery.pdf}
+\includegraphics[width=0.85\textwidth]{e2_delivery.pdf}
 \caption{Jobs failed per release (left) and time to rollback (right) for every bad-release run in E2, E2b and E2c. Promotions of the faulty image are marked.}
 \label{fig:delivery}
-\end{figure}
+\end{figure*}
 
 \subsection{Node drift}
 Fig.~\ref{fig:drift} shows fixed and keda-inflight at 900\,s gaps on 5 and 18~November. Absolute replica-seconds rose (keda-inflight $1683\rightarrow2001$; fixed $5910\rightarrow6033$) as the host slowed; the ratio did not ($-72\%\rightarrow-67\%$).
@@ -270,25 +270,25 @@ Fig.~\ref{fig:drift} shows fixed and keda-inflight at 900\,s gaps on 5 and 18~No
 \section{Pitfalls and Practitioner Guidance}\label{sec:pitfalls}
 Each item names what we expected, what happened, why, the fix, and where the evidence is in the repository~\cite{repo}. All ten are default or natural configurations that pass review and fail silently.
 
-\textbf{P1. Queue-length scaling removes pods that still hold a job.} The Redis list empties while the last jobs of a burst are running; KEDA scales down, a busy pod is terminated, and the job is redone. Effect: +49\% on p95 (E1b). Fix: a second Prometheus trigger on \code{sum(ngs\_worker\_busy)} so the desired count never falls below the pods in flight. Evidence: \code{results/E1b}.
+\textbf{P1. Queue-length scaling removes pods that still hold a job.} The Redis list empties while the last jobs of a burst are running; KEDA scales down, a busy pod is terminated, and the job is redone. Effect: +49\% on p95 (E1b). Fix: a second Prometheus trigger on \code{sum(ngs\_worker\_busy)} so the desired count never falls below the pods in flight. Evidence: \path{results/E1b}.
 
-\textbf{P2. An uninitialised counter series is invisible to \code{increase()}.} Originally the worker created the \code{status="error"} series only on the first error; Prometheus then held one sample and \code{increase()} returned nothing, and Flagger promoted a 100\%-failing image. Fix: create every label combination at start-up. Evidence: \code{results/E2/\_pilot-canary-bad-promoted-uninitialised-counter}.
+\textbf{P2. An uninitialised counter series is invisible to \code{increase()}.} Originally the worker created the \code{status="error"} series only on the first error; Prometheus then held one sample and \code{increase()} returned nothing, and Flagger promoted a 100\%-failing image. Fix: create every label combination at start-up. Evidence: \path{results/E2/_pilot-canary-bad-promoted-uninitialised-counter}.
 
-\textbf{P3. An error before the first scrape is invisible to rate queries even with a pre-created series.} The series exists at zero in the process, but Prometheus never stored the zero if the first error preceded its first visit. For a canary that takes traffic immediately this race is common (three of eight E2c runs had their first failure inside the first 15\,s). Fix: for canary pods, which are new, query the absolute counter value and fail on anything above zero. Do not apply this to long-lived pods, whose counters carry history. Evidence: \code{results/E2b/canary-bad-r7}, \code{results/E2c}.
+\textbf{P3. An error before the first scrape is invisible to rate queries even with a pre-created series.} The series exists at zero in the process, but Prometheus never stored the zero if the first error preceded its first visit. For a canary that takes traffic immediately this race is common (three of eight E2c runs had their first failure inside the first 15\,s). Fix: for canary pods, which are new, query the absolute counter value and fail on anything above zero. Do not apply this to long-lived pods, whose counters carry history. Evidence: \path{results/E2b/canary-bad-r7}, \path{results/E2c}.
 
-\textbf{P4. Canary detection is bounded by sample count.} With the metric correct, the probability of missing a fault of rate $f$ is $(1-f)^N$. For minute-long jobs and a three-minute analysis, $N$ is 5 to 10. Decide the analysis length from the fault rate you need to catch, not from a default. Evidence: \code{results/E2c/canary-abs-bad-r3}.
+\textbf{P4. Canary detection is bounded by sample count.} With the metric correct, the probability of missing a fault of rate $f$ is $(1-f)^N$. For minute-long jobs and a three-minute analysis, $N$ is 5 to 10. Decide the analysis length from the fault rate you need to catch, not from a default. Evidence: \path{results/E2c/canary-abs-bad-r3}.
 
-\textbf{P5. A two-step release defeats \code{rollout undo}.} Patching the image and then an annotation creates two Deployment revisions; \code{rollout undo} returns to the intermediate one, which still carries the bad image. In the pilot, 28 of 34 jobs were lost and the undo was a no-op. Fix: one atomic patch. Evidence: \code{results/E2/\_pilot-undo-wrong-revision-*}.
+\textbf{P5. A two-step release defeats \code{rollout undo}.} Patching the image and then an annotation creates two Deployment revisions; \code{rollout undo} returns to the intermediate one, which still carries the bad image. In the pilot, 28 of 34 jobs were lost and the undo was a no-op. Fix: one atomic patch. Evidence: \path{results/E2/_pilot-undo-wrong-revision-*}.
 
 \textbf{P6. Flagger's primary and target compete for capacity.} On a saturated node the primary and canary pods cannot both be scheduled; initialisation deadlocks, and \code{revertOnDeletion} can hang on a finalizer. Fix: size requests so primary plus canary fit, and tear down explicitly.
 
-\textbf{P7. Service links inject colliding environment variables.} Kubernetes adds \code{REDIS\_PORT=tcp://...} for a Service named \code{redis}, which a client expecting a port number cannot parse. Fix: \code{enableServiceLinks: false} and prefixed variable names.
+\textbf{P7. Service links inject colliding environment variables.} Kubernetes adds \path{REDIS_PORT=tcp://...} for a Service named \code{redis}, which a client expecting a port number cannot parse. Fix: \code{enableServiceLinks: false} and prefixed variable names.
 
-\textbf{P8. A blocking pop loses the job when the pod is killed mid-job.} \code{BLPOP} removes the job from the list before it is done; a terminated pod takes it with it. One E1d run lost a job this way. Fix in a production system: a reliable-queue pattern (\code{BLMOVE} to a processing list with acknowledgement), or a broker with offsets. Evidence: \code{results/E1d-s0-m0/\_pilot-lost-job-draining-pod-r1}.
+\textbf{P8. A blocking pop loses the job when the pod is killed mid-job.} \code{BLPOP} removes the job from the list before it is done; a terminated pod takes it with it. One E1d run lost a job this way. Fix in a production system: a reliable-queue pattern (\code{BLMOVE} to a processing list with acknowledgement), or a broker with offsets. Evidence: \path{results/E1d-s0-m0/_pilot-lost-job-draining-pod-r1}.
 
-\textbf{P9. Progressive-delivery tooling leaves state in the target Deployment.} After the E2 campaigns the Deployment still carried Flagger's primary objects, 500\,m CPU requests, and, after a rolled-back bad release, the faulty image itself (Flagger scales the canary to zero but does not restore the spec). Three cooldown sweeps were contaminated before this was found, the last by a quarter to a half of jobs failing instantly. Fix: reset every such field before each run, verify the image, record it in \code{meta.json}, and fail loudly on any errored job. Evidence: \code{results/\_contaminated-*}.
+\textbf{P9. Progressive-delivery tooling leaves state in the target Deployment.} After the E2 campaigns the Deployment still carried Flagger's primary objects, 500\,m CPU requests, and, after a rolled-back bad release, the faulty image itself (Flagger scales the canary to zero but does not restore the spec). Three cooldown sweeps were contaminated before this was found, the last by a quarter to a half of jobs failing instantly. Fix: reset every such field before each run, verify the image, record it in \code{meta.json}, and fail loudly on any errored job. Evidence: \path{results/_contaminated-*}.
 
-\textbf{P10. \code{cooldownPeriod} is not the scale-down knob.} It governs only the last replica. The HPA that KEDA creates scales $3\rightarrow2\rightarrow1$ under its own stabilisation window (300\,s default). To control idle cost, set \code{advanced.horizontalPodAutoscalerConfig.behavior.scaleDown.stabilizationWindowSeconds} on the ScaledObject. Evidence: the one-pod slope in \code{results/E1d-g900-cd*}.
+\textbf{P10. \code{cooldownPeriod} is not the scale-down knob.} It governs only the last replica. The HPA that KEDA creates scales $3\rightarrow2\rightarrow1$ under its own stabilisation window (300\,s default). To control idle cost, set \path{advanced.horizontalPodAutoscalerConfig.behavior.scaleDown.stabilizationWindowSeconds} on the ScaledObject. Evidence: the one-pod slope in \path{results/E1d-g900-cd*}.
 
 \textbf{Guidance.} For bursty batch workers on KEDA, add an in-flight trigger and tune the HPA stabilisation window rather than cooldown; expect pod start-up time to appear in your tail latency and do not expect a warm standby to hide it. For canary releases of such workers, use an absolute error count for the canary metric, decide the analysis length from the sample count it yields, and remember that a fully failing release will be caught just as fast by a direct rollout with a watchdog. Keep every run's raw records, including the ones you discard.
 
