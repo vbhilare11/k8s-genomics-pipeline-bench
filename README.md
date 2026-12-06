@@ -61,6 +61,22 @@ See `cluster/README.md` (bootstrap) and `experiments/README.md` (runs). Everythi
 single 4 vCPU / 8 GB VM. `./paper/figures.py` regenerates the paper figures from
 `results/*/summary.csv`.
 
+## Paper and citation
+
+Preprint (v1, 6 Dec 2026, CC BY 4.0): https://doi.org/10.5281/zenodo.24899334
+Code and data snapshot used in the paper (release `v1.0.0-preprint`): https://doi.org/10.5281/zenodo.24898870
+
+```bibtex
+@misc{bhilare2026autoscaling,
+  author    = {Bhilare, Vipul},
+  title     = {Autoscaling and Progressive Delivery for Bursty Genomics Pipelines on Kubernetes: An Open Benchmark of {KEDA}, {HPA} and {Flagger}},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24899334},
+  note      = {Preprint, submitted to IEEE Access}
+}
+```
+
 ## Authorship and AI assistance
 
 Experiments were designed, run, and interpreted by the author. Harness scripts, analysis code
