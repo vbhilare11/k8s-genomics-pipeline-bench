@@ -1,0 +1,337 @@
+% Paper A -- IEEE Access manuscript
+% Build: pdflatex main && pdflatex main   (IEEEtran.cls from texlive-publishers)
+\documentclass[journal]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{microtype}
+\graphicspath{{figures/}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title{Autoscaling and Progressive Delivery for Bursty Genomics Pipelines on Kubernetes: An Open Benchmark of KEDA, HPA and Flagger}
+
+\author{Vipul~Bhilare%
+\thanks{V. Bhilare is an independent researcher, Somerville, MA, USA (ORCID to be added).}%
+\thanks{Manuscript drafted 29 November 2026.}}
+
+\markboth{Preprint -- submitted to IEEE Access}{Bhilare: Autoscaling and Progressive Delivery for Bursty Genomics Pipelines on Kubernetes}
+
+\maketitle
+
+\begin{abstract}
+Clinical genomics pipelines are bursty, compute-heavy batch workloads with turnaround-time requirements, and they are increasingly run on Kubernetes using off-the-shelf autoscalers and progressive-delivery controllers whose defaults were designed for request-serving services. We present an open, reproducible benchmark that runs a real short-read alignment pipeline (fastp, bwa mem, samtools on 1000 Genomes data) as a queue-driven worker on a single-node k3s cluster and measures, under controlled bursty load, how four scaling policies and two rollout strategies behave. On the scaling side, queue-length autoscaling with KEDA cut cost (replica-seconds) by 42\% against a fixed pool but raised 95th-percentile queue wait by 49\%, because it removes pods that still hold a job; adding a second, in-flight-aware trigger recovered fixed-pool latency at 18\% lower cost, and at 15-minute idle gaps at 72\% lower cost. CPU-based HPA was dominated on both axes. Pod start-up delay translated one-for-one into tail latency, a warm standby recovered only 3 to 5\,s of it, and KEDA's cooldown setting governed only the last pod to leave, the rest being controlled by the underlying HPA stabilisation window. On the delivery side, with identical automated error detection, a Flagger canary lost as many jobs as a direct rollout under a fully failing image and added five minutes to every good release. Under a 30\% partial fault the canary caught 7 of 8 releases; the miss exposed a Prometheus rate-query blind spot for errors that precede a pod's first scrape, which an absolute-count query closes. With the metric corrected, the remaining miss probability is $(1-f)^N$ with $N$ the jobs the canary observes, 5 to 10 for minute-long jobs. We catalogue ten pitfalls met along the way, including state that progressive-delivery tooling leaves in the target Deployment and node drift on shared cloud VMs, and release all harness code, raw results and figures.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Kubernetes, autoscaling, KEDA, progressive delivery, canary release, Flagger, bioinformatics pipelines, benchmark, reproducibility.
+\end{IEEEkeywords}
+
+\IEEEpeerreviewmaketitle
+
+\section{Introduction}
+\IEEEPARstart{N}{ext-generation} sequencing pipelines matter to a lot of laboratories and hospitals, and they are heavy: each sample needs a lot of CPU, and samples do not arrive evenly. They come in a batch, then nothing for a while, then another batch. Most of these pipelines now run on Kubernetes, because Kubernetes gives autoscaling, rolling updates and the rest without building anything. But the question is not only cost. These jobs are expensive, so nobody wants to pay for idle machines; and laboratories and hospitals are waiting on the results, so nobody wants them to take longer either. The more jobs are queued, the longer the people at the end wait. So the question this paper asks is simple: when work arrives in batches like this, which way of turning pods on and off gives the best waiting time at the lowest cost---and when the worker image has to change, which rollout strategy loses the fewest jobs?
+
+The tools people reach for are the same ones web services use: the Horizontal Pod Autoscaler (HPA), the Kubernetes Event-Driven Autoscaler (KEDA), and progressive-delivery controllers such as Flagger. Their defaults were shaped by request-serving workloads, where a unit of work takes milliseconds, a pod can be replaced at any instant, and a metric scraped every 15\,s sees hundreds of events per sample. A genomics worker breaks each of those assumptions. A job takes a minute or more, so a pod that is ``idle'' by the queue's standard may still be holding work. A pod cannot be removed mid-job without redoing the job. And a canary pod that runs one job per minute gives an analysis window only a handful of samples. What the standard tools actually do under these conditions has to be measured rather than assumed.
+
+We built a benchmark to answer it. The workload is a real pipeline, fastp, bwa mem and samtools~\cite{fastp,bwamem,samtools}, run on public 1000 Genomes reads~\cite{kgp} against chromosome 20 of GRCh38, packaged as a queue-driven worker with Prometheus metrics. The cluster is a single-node k3s installation on a 4-vCPU cloud virtual machine with kube-prometheus-stack, KEDA and Flagger at pinned versions. Load is synthetic and controlled: bursts of jobs separated by configurable idle gaps, or a steady trickle of jobs during a release. Everything, including the raw results of every run and the runs we had to discard, is public~\cite{repo}.
+
+The contributions are:
+\begin{enumerate}
+\item A reproducible benchmark harness for queue-driven bioinformatics workers on Kubernetes, with four scaling modes and two rollout strategies, and a dataset of more than ninety runs.
+\item A measured comparison of fixed, CPU-HPA, queue-length KEDA and in-flight-aware KEDA scaling under bursty load across idle gaps from 4 to 15 minutes, including the cost of pod start-up, of a warm standby and of KEDA's cooldown setting.
+\item A measured comparison of direct rollout with automated undo against a Flagger canary under fully and partially failing releases, with identical detection on both sides.
+\item Two configuration fixes that each change one line: an in-flight trigger that recovers fixed-pool latency at 18 to 72\% lower cost, and an absolute-count canary metric that closes a blind spot in rate-based queries for errors that precede a pod's first scrape.
+\item A catalogue of ten operational pitfalls, each with its mechanism, its evidence directory and its fix, including state that delivery tooling leaves behind in the target Deployment and node drift on shared cloud VMs.
+\end{enumerate}
+
+The rest of the paper is organised as follows. Section~\ref{sec:background} gives background on the tools and related measurements. Section~\ref{sec:benchmark} describes the benchmark. Section~\ref{sec:design} describes the experiments and their design rationale. Section~\ref{sec:results} gives the results, Section~\ref{sec:pitfalls} the pitfalls and practitioner guidance, Section~\ref{sec:threats} threats to validity, and Section~\ref{sec:conclusion} concludes.
+
+\section{Background and Related Work}\label{sec:background}
+
+\textbf{Horizontal Pod Autoscaler.} The HPA is Kubernetes' built-in autoscaler. It periodically compares a resource metric, most commonly CPU utilisation, against a target and adjusts a Deployment's replica count. It cannot scale to zero, and its scale-down is damped by a stabilisation window (300\,s by default) that takes the highest recommendation seen in the window~\cite{k8shpa}.
+
+\textbf{KEDA.} The Kubernetes Event-Driven Autoscaler extends the HPA with external triggers, such as the length of a Redis list, a Kafka consumer-group lag, or a Prometheus query, and adds scale-to-zero. A ScaledObject declares one or more triggers; KEDA creates and manages an HPA on the user's behalf, computes the desired replica count as the maximum across triggers, and handles the final step between zero and one replica itself, governed by its \code{cooldownPeriod} (default 300\,s). The intermediate steps remain the HPA's~\cite{keda}.
+
+\textbf{Flagger and canary analysis.} Flagger automates progressive delivery. For a target Deployment it maintains a primary copy that serves traffic; when the target's spec changes it starts the new version as a canary, evaluates user-defined metrics at a fixed interval for a fixed number of iterations, and either promotes the new spec to the primary or rolls the canary back. Metrics are PromQL (or other provider) queries declared in a MetricTemplate and judged against a threshold range~\cite{flagger}. With the plain Kubernetes provider, traffic is split by pod count rather than by a service mesh. A canary analysis is a statistical test: it can only detect a fault that manifests within the samples the canary serves during the analysis window.
+
+\textbf{Prometheus counters.} Prometheus scrapes each target at a fixed interval and stores samples. Rate-style functions such as \code{increase()} compute the difference between samples inside a window~\cite{promfn}; they return nothing for a series with a single sample, and the first sample of a series cannot contribute an increase~\cite{prom3746}. Both behaviours matter for short-lived pods and are the root of two pitfalls in Section~\ref{sec:pitfalls}.
+
+\textbf{Bioinformatics on Kubernetes.} Workflow engines such as Nextflow~\cite{nextflow} can dispatch pipeline tasks as Kubernetes pods, and clinical and research pipelines are run on managed Kubernetes in practice. Published accounts describe architectures and throughput; to our knowledge none measures the behaviour of autoscaling or rollout controllers under bursty batch load with per-job latency distributions.
+
+\textbf{Autoscaling evaluations.} Autoscaler comparisons in the literature focus on request-serving microservices, with latency measured per request and load generated by HTTP benchmarks; Nguyen \emph{et al.} characterise HPA's reaction to resource and custom metrics~\cite{nguyen2020}, and Dashtbani and Tahvildari catalogue practical autoscaling considerations on the Sock-Shop benchmark~\cite{dashtbani2025}. Queue-driven batch work with minute-scale tasks, where the queue length is a lagging indicator of in-flight work, is not covered by those results, and the scale-to-zero regime that KEDA enables is rarely isolated.
+
+\textbf{Canary analysis.} Automated canary analysis is established practice, notably in Netflix and Google's Kayenta~\cite{kayenta}, and practitioner guidance acknowledges that a canary needs enough traffic and time to judge~\cite{canarylessons}. We give a measured instance in which the limiting factor is the number of jobs the canary observes, and show that metric construction can make a canary blind before statistics even apply.
+
+\section{The Benchmark}\label{sec:benchmark}
+
+\subsection{Workload}
+The worker is a container image (Debian bookworm-slim) holding fastp~0.23, bwa~0.7.17, samtools~1.16 and a small Python control loop. One job is a FASTQ sample of 200\,000 paired reads taken from 1000 Genomes run SRR062634 via the ENA mirror; the reference is UCSC chromosome 20 of GRCh38 with a pre-built bwa index. The pipeline is fastp (quality trimming), bwa mem (alignment), then samtools (conversion and counting of aligned reads). No variant calling is performed; the aim is a representative CPU-bound chain with realistic tool behaviour, not a clinical result. Alone on one vCPU a job takes about 52\,s (fastp 5.5\,s, bwa 46.5\,s); with three workers sharing the node it takes about 56\,s, later rising to 70 to 77\,s as the host drifted (Section~\ref{sec:drift}). Reads and reference are public and are fetched by a script; nothing proprietary is used.
+
+The control loop takes jobs from a Redis list with a blocking pop (\code{BLPOP}), runs the pipeline, and pushes a JSON result containing per-step timings, queue wait and status to a results list. It exposes Prometheus metrics on port 9100: jobs total by status, job and step duration histograms, queue wait, a busy gauge (\code{ngs\_worker\_busy}) and Redis error count. Every label combination is created at start-up so that each series exists at zero before its first event. The image accepts a simulated start-up delay and an injected fault rate as environment variables, which the experiments use to produce slow-starting and partially failing variants without changing the pipeline.
+
+\subsection{Cluster}
+All runs use one Vultr virtual machine with 4 vCPU and 8\,GB RAM running Ubuntu 26.04, a single-node k3s v1.36.5 cluster, kube-prometheus-stack 92.17.1 (Prometheus scraping every 15\,s), KEDA 2.21.0 and Flagger with the plain Kubernetes provider. Versions are pinned in a lock file that each run copies into its results directory. The bootstrap script is idempotent and the repository documents teardown and rebuild.
+
+The worker Deployment requests 1~CPU and 1~GiB per pod and is capped at three replicas so that three workers and the control plane fit the node; for the delivery experiments the request is lowered to 500\,m so that Flagger's primary and canary pods can coexist. Service links are disabled on the pod to avoid Kubernetes injecting a \code{REDIS\_PORT} environment variable that collides with the worker's configuration (Section~\ref{sec:pitfalls}).
+
+\subsection{Scaling modes}
+Four ways of setting the replica count are compared. \textbf{fixed} holds three replicas. \textbf{hpa} is a CPU HorizontalPodAutoscaler at 50\% target, one to three replicas. \textbf{keda} is a KEDA ScaledObject with a Redis list-length trigger (two jobs per replica), zero to three replicas, 5\,s polling and a 60\,s cooldown. \textbf{keda-inflight} adds a second trigger, a Prometheus query \code{sum(ngs\_worker\_busy)} with threshold one, so that the desired count never falls below the number of pods currently holding a job. KEDA takes the maximum across triggers, so the cap of three still applies.
+
+\subsection{Delivery strategies}
+\textbf{direct} patches the Deployment's image in one atomic operation and lets the RollingUpdate replace the pods. A watchdog queries Prometheus every 30\,s for \code{increase(ngs\_jobs\_total\{status="error"\}[1m])} across all worker pods and runs \code{rollout undo} after two consecutive non-zero checks. \textbf{canary} applies a Flagger Canary with a 30\,s interval, six iterations and a failure threshold of two, with a MetricTemplate on the same query restricted to the canary pods (E2, E2b) or on the absolute error count (E2c). The release is a single patch of image and annotation so that it creates exactly one Deployment revision (Section~\ref{sec:pitfalls}).
+
+\subsection{Metrics}
+For scaling runs: makespan, per-job queue wait (p50, p95), time to first scale-up, and replica-seconds, the integral of ready replicas over the run sampled every 5\,s. For delivery runs: jobs failed, time of first and last failure relative to the release, exposure (first to last failure), time to rollback or undo, and time to promotion or full rollout. Every run writes \code{meta.json}, a 5\,s timeline, the raw results, the Deployment spec and cluster events; a per-experiment script produces a summary table and figures.
+
+\section{Experimental Design}\label{sec:design}
+
+\subsection{Two questions and the shared setup}
+The experiments answer two questions. The first is about capacity: when jobs arrive in bursts, which rule for turning worker pods on and off gives the best balance between short queue waits and a low bill? The second is about change: when the worker image has to be replaced, which rollout strategy loses fewer jobs if the new image is bad? The E1 family answers the first question and the E2 family the second.
+
+Every autoscaling run submits 24 jobs as three bursts of eight. The eight jobs of a burst enter the queue at the same moment; the bursts are separated by a quiet gap of 240, 480 or 900\,s depending on the experiment. This burst-then-quiet pattern is what makes scaling matter: if all 24 jobs arrived at once, every mode would simply run three pods flat out and there would be nothing to compare.
+
+\subsection{Autoscaling experiments}
+
+\textbf{E1b: four scaling modes under bursty arrivals.} E1b asks which scaling rule gives the best balance of queue wait and cost when jobs arrive in bursts. The only thing varied is the mode; everything else was held fixed: three bursts of eight jobs, a 240\,s gap, at most three pods. Each mode was run three times and we report the median. The motivation for the fourth mode comes from the behaviour of the third. KEDA watches only the queue. The queue becomes empty while the last two or three jobs of a burst are still running inside pods, so KEDA begins removing pods that are mid-job; the interrupted job returns to the queue and is done again, and the customers at the end of the burst wait longest. The in-flight trigger adds the missing information, that a pod is busy, so that KEDA waits until the job is finished. The cost of that is that pods stay a little longer.
+
+\textbf{E1c: longer quiet time between bursts.} With a 240\,s gap, neither KEDA mode actually reached zero replicas before the next burst arrived, so E1b was not a fair test of scale-to-zero. E1c keeps the four modes, the bursts and the replica cap and varies only the gap: 240, 480 and 900\,s. Three reps were run at 240\,s (the E1b runs) and two reps at each of 480 and 900\,s. The expectation is simple. For fixed, three pods are on throughout, so a longer gap means more seconds of three idle pods and the bill should grow in proportion. For hpa, one pod remains during idle time, so the bill should grow more slowly. For the KEDA modes, the pods are gone during idle time; the bill only counts the seconds pods are actually working, which are the same whatever the gap, so the bill should stay flat. Queue wait should not depend on the gap at all, because it is set by how quickly pods come up when a burst lands, not by how long it was quiet before.
+
+\textbf{E1d, part 1: cold start and a warm standby.} When KEDA has scaled to zero and a burst arrives, nobody is there; a new pod has to start, and it needs a few seconds before it can take its first job. E1d asks how much that adds to queue wait, and whether keeping one pod always on recovers it. Two things were varied in a grid: a simulated start-up delay of 0, 10 or 30\,s (the worker sleeps that long before its first pop), and \code{minReplicaCount} of 0 or 1, six configurations in all. Mode was held at keda-inflight only, with three bursts of eight jobs, a 240\,s gap and at most three pods. Each configuration was run three times. The reason to expect a small standby benefit is arithmetic: a burst is eight jobs, the standby pod takes one of them immediately, and the other seven still wait for two more pods to start. One run (delay 0, minReplicas 0, rep 1) lost a job when a pod was terminated while still holding it; it was excluded from the analysis and kept under \code{\_pilot-lost-job-draining-pod-r1}.
+
+\textbf{E1d, part 2: KEDA cooldown.} After the queue empties, KEDA waits \code{cooldownPeriod} seconds before scaling down. Waiting longer keeps pods available if more work arrives soon, but idle pods cost money. Only \code{cooldownPeriod} was varied: 60, 180 and 300\,s. Mode was held at keda-inflight, with three bursts of eight jobs, at most three pods, and a 900\,s gap. The gap matters: a first attempt at 240\,s gaps was uninformative, because the next burst arrived before a 300\,s cooldown had even finished, and all three settings looked the same. The gap must be longer than the longest cooldown or the setting cannot show. Two reps were run per setting. This sweep had to be run three times; the first two attempts were contaminated by state left behind by the delivery experiments (Section~\ref{sec:repl}).
+
+\subsection{Delivery experiments}
+
+\textbf{E2: two rollout strategies, fully broken release.} E1 is about how many pods run; E2 is about how to change what the pods run. Two strategies are compared. \emph{direct}: the Deployment's image is patched and Kubernetes replaces the pods with the new image right away; a watchdog script queries Prometheus every 30\,s for job errors across all worker pods and after two consecutive failing checks runs \code{kubectl rollout undo}, which restores the previous image. \emph{canary}: Flagger starts one additional pod with the new image alongside the existing pods, which keep serving; it checks the new pod six times at 30\,s intervals; if two checks fail, the canary pod is removed and the existing pods are never touched; if all six checks pass, Flagger promotes the image to the existing pods. Both strategies use the same error metric, the same 30\,s interval and the same two-strikes rule; the comparison is between strategies, not between detection methods. The second thing varied is the release: \emph{good} (the same image again) or \emph{bad} (an image whose data directory does not exist, so every job fails immediately: a 100\% fault rate). Held fixed: two worker pods, one new job every 20\,s, 90\,s of normal operation before the release, then observation to 600\,s. Each of the four combinations was run three times. For the canary, the time to a fully live good release includes Flagger's own steps around the $6\times30$\,s analysis: initialisation, waiting for the canary pod, promotion, and scaling the canary down.
+
+\textbf{E2b: partial fault.} A fault that fails every job is easy to catch; most real bugs fail some jobs. E2b is E2 with one change: the bad image raises an error on a random 30\% of jobs. Here the canary should win, because it exposes only one pod to the bug while the others are unaffected. The canary strategy was run eight times and the direct strategy three times. More canary reps are needed because a 30\% fault is random: each run is different, one or three runs could be lucky or unlucky, and eight is enough to see how often the canary actually misses.
+
+\textbf{E2c: absolute-count canary metric.} E2b exposed a problem in how the canary's error metric was queried (Section~\ref{sec:pitfalls}). The original query asked how much the error counter had increased over the last minute. A canary pod starts taking jobs immediately, and if its first job fails before Prometheus's first 15\,s scrape, the first stored sample of the counter is already~1; from Prometheus's point of view the counter was born at~1 and never changed, so the increase is zero and the failure is invisible. E2c changes only that query. Instead of the increase, it asks for the error counter's current value, \code{sum(ngs\_jobs\_total\{status="error",\,<canary pods>\}) or vector(0)}, failing the check if it is above zero. There is no time window, no subtraction, and no dependence on when Prometheus first visited. This is safe for a canary because the canary pod is new and its counter started at zero when the release began, so its current value is exactly the number of errors since the release. It is not safe for the long-lived pods, whose counters carry errors from the past, so the watchdog for direct rollouts keeps the original query. Everything else is as in E2b; eight canary reps were run, with a pass condition set in advance of eight rollbacks out of eight with detection no slower than E2b.
+
+\subsection{Replication, repeatability and node drift}\label{sec:repl}
+
+\textbf{Replicates.} Each autoscaling run takes 20 to 35 minutes. We used three reps where a result was being discovered and two where it was being confirmed; after three, the medians stopped moving, and the two-rep sweeps agree within 2 to 3\%. The delivery experiments with a random fault used eight canary reps for the reason given above.
+
+\textbf{Contaminated runs are kept.} The cooldown sweep was run three times. The first attempt at 240\,s gaps was uninformative. The second, at 900\,s, was contaminated by Flagger primary pods and 500\,m CPU requests left behind by E2. The third was contaminated by the flaky worker image that E2b's bad releases had left in the Deployment spec: Flagger's rollback scales the canary to zero but does not restore the image, so a quarter to nearly half of the jobs in each run were injected failures. That was found from a raw \code{results.jsonl} record, not from a summary. All contaminated runs are kept under \code{results/\_contaminated-*}, with the directory name stating what went wrong. The E1 harness now resets every piece of state the delivery experiments touch (Flagger objects, CPU requests, the image), verifies the image before each run, records it in \code{meta.json}, and exits with a \code{CONTAMINATED} marker if any job in an autoscaling run ends in error.
+
+\textbf{Node drift.}\label{sec:drift} The E1c runs on 5~November measured keda-inflight at 900\,s gaps at 1683 replica-seconds with a job median of about 69\,s. The cooldown sweep on 18~November measured the same configuration at 2062 replica-seconds with jobs taking 74 to 76\,s, 23\% higher. Two explanations were possible: the worker image had changed between the two dates (0.1.1 then, 0.2.2 now), or the virtual machine itself had become slower. We ran the 5~November image again on 18~November: 2122 replica-seconds, job median 76.9\,s, matching the 18~November numbers and not the 5~November ones. Both images give the same result on the same night, so the difference is the node. The node idles at 4\% CPU, so it is not the monitoring stack; it is the shared cloud host underneath, which we cannot control. To check whether the headline result survives this, fixed and keda-inflight were run again, one rep each, on the same night at 900\,s gaps: 6033 and 2001 replica-seconds, a 67\% saving, against 72\% on 5~November. The ratio between modes is stable even though the absolute numbers moved. The consequence is a rule we follow throughout: a replica-seconds value on its own has no meaning; every comparison in this paper is between runs made on the same night, in the same experiment directory.
+
+\begin{table*}[t]
+\caption{Summary of experiments. Every E1 run is 24 jobs in three bursts of eight.}
+\label{tab:summary}
+\centering\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Experiment & Question & Varied & Held fixed & Reps & Image\\
+\midrule
+E1b & Best wait/cost balance under bursts & Mode: fixed, hpa, keda, keda-inflight & 240\,s gap, max 3 pods & 3 per mode & 0.1.x\\
+E1c & Does the idle gap change the ranking? & Gap: 240 / 480 / 900\,s & Same 4 modes & 3 / 2 / 2 & 0.1.1\\
+E1d-1 & Cold-start cost; value of a warm standby & Delay 0/10/30\,s $\times$ minReplicas 0/1 & keda-inflight, 240\,s gap & 3 each & 0.2.2\\
+E1d-2 & Cost of KEDA cooldown & cooldownPeriod 60/180/300\,s & keda-inflight, 900\,s gap & 2 each & 0.2.2\\
+E2 & Canary vs direct, 100\% fault & Strategy $\times$ good/bad release & 2 pods, 1 job/20\,s, 600\,s & 3 each & 0.2.2\\
+E2b & Same, 30\% fault & Fault rate & All of E2 & canary 8, direct 3 & 0.2.2\\
+E2c & Absolute-count query closes the gap? & Metric query only & All of E2b & 8 & 0.2.2\\
+Bridge / drift & Node drift vs image effect & Image; date & fixed + keda-inflight, 900\,s & 1 & both\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Results}\label{sec:results}
+
+\subsection{Scaling modes under bursty load (E1b)}
+Table~\ref{tab:e1b} gives the medians of three runs per mode at 240\,s gaps. Three things stand out. Queue-length scaling (keda) is the cheapest configuration, 42\% below fixed, but has the worst tail: p95 wait is 49\% higher than fixed. The cause is visible in the timelines: the Redis list empties while the last jobs of a burst are still running, KEDA scales down, a busy pod is terminated, and its job returns to the queue. Adding the in-flight trigger (keda-inflight) removes that tail entirely, p95 is within 3\% of fixed, while still costing 18\% less than fixed, because pods are released as soon as they are actually idle rather than held permanently. CPU-based HPA is dominated: it waits longer than keda-inflight and costs more, because its scale-up lags the burst by 32 to 48\,s and it never scales below one replica.
+
+\begin{table}[t]
+\caption{E1b: medians of three runs per mode, 240\,s gaps.}
+\label{tab:e1b}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Mode & Makespan & p50 & p95 & 1st scale-up & Replica-s\\
+ & (s) & (s) & (s) & (s) & \\
+\midrule
+fixed & 655 & 56.5 & 116 & -- & 1950\\
+hpa & 679 & 74.9 & 137 & 32--48 & 1677\\
+keda & 711 & 65.1 & 173 & $\approx$5 & 1127\\
+keda-inflight & 659 & 62.7 & 120 & $\approx$5 & 1605\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Idle gap (E1c)}
+Table~\ref{tab:e1c} gives replica-seconds per mode as the idle gap grows; Fig.~\ref{fig:gap} plots the same. The fixed pool's cost grows in proportion to the gap, tripling between 240 and 900\,s, because three idle pods are paid for throughout. HPA grows more slowly, roughly doubling, because it holds one idle pod rather than three. Both KEDA modes are flat: once the gap is long enough for scale-to-zero to complete (480\,s and above), idle time costs nothing. At 900\,s gaps keda-inflight uses 72\% fewer replica-seconds than fixed and 44\% fewer than HPA. p95 queue wait is independent of the gap for every mode (within run-to-run noise), as expected: it is determined by how quickly capacity appears when a burst lands, not by how long the system was idle beforehand.
+
+\begin{table}[t]
+\caption{E1c: replica-seconds (median) per mode and idle gap.}
+\label{tab:e1c}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Mode & 240\,s & 480\,s & 900\,s\\
+\midrule
+fixed & 1950 & 3395 & 5910\\
+hpa & 1677 & 2190 & 3025\\
+keda & 1127 & 1112 & 1148\\
+keda-inflight & 1605 & 1635 & 1683\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{e1_gap_sweep.pdf}
+\caption{Replica-seconds against idle gap for the four scaling modes (E1b, E1c). Fixed and HPA grow with idle time; both KEDA modes are flat once scale-to-zero completes.}
+\label{fig:gap}
+\end{figure}
+
+\subsection{Cold start and warm standby (E1d part 1)}
+Fig.~\ref{fig:startup} plots p95 queue wait against simulated start-up delay for \code{minReplicaCount} 0 and 1. The delay lands on the tail almost one-for-one: relative to no delay, p95 rises by about 7\,s at a 10\,s delay and by about 30\,s at a 30\,s delay. Keeping one replica warm recovers only 3 to 5\,s of that at every delay. The reason is arithmetic: a burst is eight jobs, the standby takes one immediately, and the other seven still wait for two further pods to start. For bursty work of this shape a warm standby pays for idle capacity throughout every gap in exchange for improving one job per burst.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{e1d_startup.pdf}
+\caption{p95 queue wait against simulated pod start-up delay, with and without a warm standby replica (E1d part 1, keda-inflight, medians of three runs).}
+\label{fig:startup}
+\end{figure}
+
+\subsection{Cooldown (E1d part 2)}
+Fig.~\ref{fig:cooldown} and Table~\ref{tab:cd} give replica-seconds and p95 wait against \code{cooldownPeriod} at 900\,s gaps, two runs each. Cost rises linearly, about 265 replica-seconds per additional 120\,s of cooldown; p95 is flat. The slope is informative. If all three pods waited out the cooldown after each burst, 120\,s more cooldown would add $120\times3\times2=720$ replica-seconds (two bursts' cooldowns fall inside the measurement; the run ends with the last job of the third). The observed 265 is close to $120\times1\times2=240$: only one pod waits for the cooldown. That is consistent with how KEDA is built: \code{cooldownPeriod} governs only the step from one replica to zero, while the steps from three to two and two to one are made by the HPA that KEDA creates, under its own 300\,s scale-down stabilisation window, whatever cooldown is set. The setting most operators tune to control scale-down cost controls only the last pod.
+
+\begin{table}[t]
+\caption{E1d part 2: cooldown sweep at 900\,s gaps, keda-inflight, two runs each.}
+\label{tab:cd}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+cooldownPeriod & Replica-s (r1 / r2) & Mean & p95 (r1 / r2, s)\\
+\midrule
+60\,s & 2074 / 2049 & 2062 & 167 / 168\\
+180\,s & 2316 / 2367 & 2342 & 142 / 166\\
+300\,s & 2557 / 2632 & 2595 & 162 / 170\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{e1d_cooldown.pdf}
+\caption{Replica-seconds (left) and p95 queue wait (right) against KEDA \code{cooldownPeriod} at 900\,s gaps (E1d part 2). The slope corresponds to one lingering pod per burst, not three.}
+\label{fig:cooldown}
+\end{figure}
+
+\subsection{Rollout under a fully failing release (E2)}
+Table~\ref{tab:e2} gives three runs per cell at a 100\% fault rate. With identical automated detection the canary saves no jobs. The watchdog's two 30\,s checks fire as fast as Flagger's, so both strategies lose the jobs that fail before detection, about five at one job per 20\,s. The canary removes the bad image later (Flagger's own steps add about 90\,s) and adds about five minutes to every good release, because six 30\,s checks plus initialisation and promotion run even when nothing is wrong. A canary's value cannot lie in this regime; it must lie where detection is not immediate.
+
+\begin{table}[t]
+\caption{E2: 100\% failing release, three runs per cell.}
+\label{tab:e2}
+\centering\footnotesize
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Strategy & Jobs failed (bad) & Bad image removed & Good release live\\
+\midrule
+direct + watchdog & 4, 5, 6 & +60\,s (one +91\,s) & +10\,s\\
+canary (Flagger) & 5, 5, 5 & +156\,s & +306--309\,s\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Rollout under a partial fault (E2b)}
+At a 30\% fault rate the canary rolled back in seven of eight runs, losing 1 to 4 jobs each and removing the bad image between +125 and +278\,s. Direct rollout lost 2, 2 and 4 jobs with undo at +60, +181 and +151\,s. In run~7 the canary completed six clean iterations and promoted the faulty image to the whole fleet with no failed check. The canary pod's first job had failed 9.4\,s after the pod started, before Prometheus's first scrape of it; the first stored sample of the error counter was therefore already~1, \code{increase()} over any window returned zero, and the next six jobs passed by chance. Section~\ref{sec:pitfalls} gives the mechanism; E2c tests the fix.
+
+\subsection{Absolute-count canary metric (E2c)}
+With the MetricTemplate changed to the absolute error count, the canary rolled back in seven of eight runs. Fig.~\ref{fig:delivery} shows jobs lost and time to rollback per run for E2, E2b and E2c. The decisive runs are 1, 2 and 8, whose first failures came at +13.3, +13.4 and +14.5\,s, inside the pre-scrape window that was invisible in E2b, and which were all caught, with rollback at +127 to +129\,s. The scrape-timing blind spot is closed.
+
+Run~3 promoted. Its first failure came at +338\,s, after the analysis had ended; during the six iterations the canary pod processed ten jobs and none failed, an outcome with probability $0.7^{10}\approx2.8\%$ under a 30\% fault. Across the eight runs the canary processed between 5 and 10 jobs during analysis, so the per-release probability of missing the fault ranged from 17\% to 3\%, and one miss in eight is unremarkable (about 20\%). With the metric correct, the remaining limit is sampling: a canary that observes $N$ jobs misses a fault of rate $f$ with probability $(1-f)^N$, and for minute-long jobs a three-minute analysis yields $N$ of 5 to 10. Reducing the miss probability requires a longer analysis or more traffic to the canary, each of which costs what the canary was meant to save.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{e2_delivery.pdf}
+\caption{Jobs failed per release (left) and time to rollback (right) for every bad-release run in E2, E2b and E2c. Promotions of the faulty image are marked.}
+\label{fig:delivery}
+\end{figure}
+
+\subsection{Node drift}
+Fig.~\ref{fig:drift} shows fixed and keda-inflight at 900\,s gaps on 5 and 18~November. Absolute replica-seconds rose (keda-inflight $1683\rightarrow2001$; fixed $5910\rightarrow6033$) as the host slowed; the ratio did not ($-72\%\rightarrow-67\%$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{e1c_drift.pdf}
+\caption{Replica-seconds for fixed and keda-inflight at 900\,s gaps measured two weeks apart on the same VM. Absolute values drifted; the ratio held.}
+\label{fig:drift}
+\end{figure}
+
+\section{Pitfalls and Practitioner Guidance}\label{sec:pitfalls}
+Each item names what we expected, what happened, why, the fix, and where the evidence is in the repository~\cite{repo}. All ten are default or natural configurations that pass review and fail silently.
+
+\textbf{P1. Queue-length scaling removes pods that still hold a job.} The Redis list empties while the last jobs of a burst are running; KEDA scales down, a busy pod is terminated, and the job is redone. Effect: +49\% on p95 (E1b). Fix: a second Prometheus trigger on \code{sum(ngs\_worker\_busy)} so the desired count never falls below the pods in flight. Evidence: \code{results/E1b}.
+
+\textbf{P2. An uninitialised counter series is invisible to \code{increase()}.} Originally the worker created the \code{status="error"} series only on the first error; Prometheus then held one sample and \code{increase()} returned nothing, and Flagger promoted a 100\%-failing image. Fix: create every label combination at start-up. Evidence: \code{results/E2/\_pilot-canary-bad-promoted-uninitialised-counter}.
+
+\textbf{P3. An error before the first scrape is invisible to rate queries even with a pre-created series.} The series exists at zero in the process, but Prometheus never stored the zero if the first error preceded its first visit. For a canary that takes traffic immediately this race is common (three of eight E2c runs had their first failure inside the first 15\,s). Fix: for canary pods, which are new, query the absolute counter value and fail on anything above zero. Do not apply this to long-lived pods, whose counters carry history. Evidence: \code{results/E2b/canary-bad-r7}, \code{results/E2c}.
+
+\textbf{P4. Canary detection is bounded by sample count.} With the metric correct, the probability of missing a fault of rate $f$ is $(1-f)^N$. For minute-long jobs and a three-minute analysis, $N$ is 5 to 10. Decide the analysis length from the fault rate you need to catch, not from a default. Evidence: \code{results/E2c/canary-abs-bad-r3}.
+
+\textbf{P5. A two-step release defeats \code{rollout undo}.} Patching the image and then an annotation creates two Deployment revisions; \code{rollout undo} returns to the intermediate one, which still carries the bad image. In the pilot, 28 of 34 jobs were lost and the undo was a no-op. Fix: one atomic patch. Evidence: \code{results/E2/\_pilot-undo-wrong-revision-*}.
+
+\textbf{P6. Flagger's primary and target compete for capacity.} On a saturated node the primary and canary pods cannot both be scheduled; initialisation deadlocks, and \code{revertOnDeletion} can hang on a finalizer. Fix: size requests so primary plus canary fit, and tear down explicitly.
+
+\textbf{P7. Service links inject colliding environment variables.} Kubernetes adds \code{REDIS\_PORT=tcp://...} for a Service named \code{redis}, which a client expecting a port number cannot parse. Fix: \code{enableServiceLinks: false} and prefixed variable names.
+
+\textbf{P8. A blocking pop loses the job when the pod is killed mid-job.} \code{BLPOP} removes the job from the list before it is done; a terminated pod takes it with it. One E1d run lost a job this way. Fix in a production system: a reliable-queue pattern (\code{BLMOVE} to a processing list with acknowledgement), or a broker with offsets. Evidence: \code{results/E1d-s0-m0/\_pilot-lost-job-draining-pod-r1}.
+
+\textbf{P9. Progressive-delivery tooling leaves state in the target Deployment.} After the E2 campaigns the Deployment still carried Flagger's primary objects, 500\,m CPU requests, and, after a rolled-back bad release, the faulty image itself (Flagger scales the canary to zero but does not restore the spec). Three cooldown sweeps were contaminated before this was found, the last by a quarter to a half of jobs failing instantly. Fix: reset every such field before each run, verify the image, record it in \code{meta.json}, and fail loudly on any errored job. Evidence: \code{results/\_contaminated-*}.
+
+\textbf{P10. \code{cooldownPeriod} is not the scale-down knob.} It governs only the last replica. The HPA that KEDA creates scales $3\rightarrow2\rightarrow1$ under its own stabilisation window (300\,s default). To control idle cost, set \code{advanced.horizontalPodAutoscalerConfig.behavior.scaleDown.stabilizationWindowSeconds} on the ScaledObject. Evidence: the one-pod slope in \code{results/E1d-g900-cd*}.
+
+\textbf{Guidance.} For bursty batch workers on KEDA, add an in-flight trigger and tune the HPA stabilisation window rather than cooldown; expect pod start-up time to appear in your tail latency and do not expect a warm standby to hide it. For canary releases of such workers, use an absolute error count for the canary metric, decide the analysis length from the sample count it yields, and remember that a fully failing release will be caught just as fast by a direct rollout with a watchdog. Keep every run's raw records, including the ones you discard.
+
+\section{Threats to Validity}\label{sec:threats}
+\textbf{Single node, shared host.} All runs are on one 4-vCPU virtual machine with shared vCPUs. Absolute throughput drifted about 10\% over the campaign (job median 69\,s on 5~November, 72 to 77\,s from 18~November), confirmed by re-running the earlier worker image on the later date. We therefore never compare absolute replica-seconds across campaigns; every comparison is between runs made on the same night, and the headline ratio was re-measured on a later night ($-67\%$ against $-72\%$). Multi-node effects, scheduler placement and network latency between nodes are outside the scope of this study.
+
+\textbf{Scale.} Three replicas and bursts of eight jobs are small. They were chosen so that scale-to-zero, cold start and in-flight effects are visible and repeatable on a single node; the mechanisms do not depend on scale, but the magnitudes will.
+
+\textbf{Synthetic load and faults.} Bursts are generated, not recorded from a production system, and faults are injected (a missing data directory; a random 30\% raise). Real faults may be slower, correlated or data-dependent, which affects canary detection in ways we do not model beyond the sampling argument.
+
+\textbf{Replicates.} Two to three replicates per configuration for scaling, eight for the random-fault canary. Agreement between replicates is 2 to 3\% for the scaling sweeps; the canary miss rates are consistent with the binomial model but are not themselves a tight estimate.
+
+\textbf{Worker image versions.} E1b and E1c ran on worker image 0.1.x, later experiments on 0.2.2. The pipeline binaries are identical; the later image adds metrics and fault injection. The bridge run showed no measurable difference between the images on the same night.
+
+\textbf{Tool versions.} Results are for k3s v1.36.5, KEDA 2.21.0, kube-prometheus-stack 92.17.1 and the Flagger release recorded in the lock file. The pitfalls in Section~\ref{sec:pitfalls} concern behaviour documented by those projects and are unlikely to be version-specific, but the magnitudes may be.
+
+\section{Conclusion and Future Work}\label{sec:conclusion}
+We tested four ways of scaling a genomics worker on Kubernetes and two ways of rolling out a new image, under bursts of real alignment jobs. On scaling, keeping a fixed pool of pods costs 72\% more than KEDA with an in-flight trigger at fifteen-minute gaps, for the same p95 waiting time; HPA on CPU is worse than that on both counts. Plain KEDA on queue length is cheapest but kills pods that are still working, which is where the in-flight trigger comes from; pod start-up time goes straight into the waiting time and a standby pod barely helps; and KEDA's cooldown setting only controls the last pod, so the HPA stabilisation window is the knob that actually matters. On rollout, a Flagger canary is five minutes slower than a rolling update for every good release, and for a completely broken image it does not save a single job, because a watchdog on the rolling update catches it just as fast. For a partial fault the canary does help, but only once the error query is fixed to count errors instead of rate them, and even then it misses whenever the canary happens to see too few jobs: the miss probability is $(1-f)^N$, and $N$ is small for minute-long jobs.
+
+None of these fixes needed new software; each is one line of configuration. The benchmark, all raw results including discarded runs, and the figure scripts are public so that the measurements can be repeated and extended. We have not tested Kafka as the queue, where consumer-group lag replaces queue length as the scaling signal and partition count bounds parallelism, and everything here ran on a single node, where scheduling and image pull time do not yet add to cold start; both are next.
+
+\section*{Acknowledgment}
+The author designed, ran and interpreted all experiments. The benchmark harness, analysis scripts and the text of this article were drafted with the assistance of an AI assistant (Anthropic Claude) from the author's experiments, results and notes, and were reviewed and revised by the author, who takes full responsibility for the content. This disclosure is made in accordance with IEEE policy on AI-generated content.
+
+\section*{Data Availability}
+Harness, workload image sources, every run's raw records (including discarded runs), per-experiment summaries and figure scripts are available at \url{https://github.com/vbhilare11/k8s-genomics-pipeline-bench}, release v0.3.0, Apache-2.0 licence. A Zenodo archive of that release will be minted at submission and its DOI inserted here.
+
+\begin{thebibliography}{15}
+\bibitem{k8shpa} Kubernetes Authors, ``Horizontal Pod Autoscaling,'' Kubernetes documentation. [Online]. Available: \url{https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/}
+\bibitem{keda} KEDA Authors, ``ScaledObject specification,'' KEDA documentation v2.20. [Online]. Available: \url{https://keda.sh/docs/2.20/reference/scaledobject-spec/}
+\bibitem{flagger} Flagger Authors, ``Metrics Analysis,'' Flagger documentation. [Online]. Available: \url{https://docs.flagger.app/usage/metrics}
+\bibitem{promfn} Prometheus Authors, ``Query functions,'' Prometheus documentation. [Online]. Available: \url{https://prometheus.io/docs/prometheus/latest/querying/functions/}
+\bibitem{prom3746} Prometheus issue \#3746, ``increase() does not count the first sample of a series,'' GitHub. [Online]. Available: \url{https://github.com/prometheus/prometheus/issues/3746}
+\bibitem{fastp} S. Chen, Y. Zhou, Y. Chen, and J. Gu, ``fastp: an ultra-fast all-in-one FASTQ preprocessor,'' \emph{Bioinformatics}, vol. 34, no. 17, pp. i884--i890, 2018, doi:10.1093/bioinformatics/bty560.
+\bibitem{bwamem} H. Li, ``Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM,'' arXiv:1303.3997, 2013.
+\bibitem{samtools} P. Danecek \emph{et al.}, ``Twelve years of SAMtools and BCFtools,'' \emph{GigaScience}, vol. 10, no. 2, giab008, 2021, doi:10.1093/gigascience/giab008.
+\bibitem{nextflow} P. Di Tommaso, M. Chatzou, E. W. Floden, P. P. Barja, E. Palumbo, and C. Notredame, ``Nextflow enables reproducible computational workflows,'' \emph{Nature Biotechnology}, vol. 35, no. 4, pp. 316--319, 2017, doi:10.1038/nbt.3820.
+\bibitem{kgp} The 1000 Genomes Project Consortium, ``A global reference for human genetic variation,'' \emph{Nature}, vol. 526, no. 7571, pp. 68--74, 2015, doi:10.1038/nature15393.
+\bibitem{nguyen2020} T.-T. Nguyen, Y.-J. Yeom, T. Kim, D.-H. Park, and S. Kim, ``Horizontal Pod Autoscaling in Kubernetes for Elastic Container Orchestration,'' \emph{Sensors}, vol. 20, no. 16, 4621, 2020, doi:10.3390/s20164621.
+\bibitem{dashtbani2025} M. Dashtbani and L. Tahvildari, ``Key Considerations for Auto-Scaling: Lessons from Benchmark Microservices,'' arXiv:2510.02585, 2025.
+\bibitem{kayenta} N. Kaul and A. Phillips, ``Introducing Kayenta: An open automated canary analysis tool from Google and Netflix,'' Google Cloud Blog, Apr. 2018. [Online]. Available: \url{https://cloud.google.com/blog/products/gcp/introducing-kayenta-an-open-automated-canary-analysis-tool-from-google-and-netflix}
+\bibitem{canarylessons} E. Davidovich and T. Chamley, ``Canary analysis: Lessons learned and best practices from Google and Waze,'' Google Cloud Blog, Jan. 2019. [Online]. Available: \url{https://cloud.google.com/blog/products/devops-sre/canary-analysis-lessons-learned-and-best-practices-from-google-and-waze}
+\bibitem{repo} V. Bhilare, ``k8s-genomics-pipeline-bench,'' v0.3.0, 2026. [Online]. Available: \url{https://github.com/vbhilare11/k8s-genomics-pipeline-bench}
+\end{thebibliography}
+
+\end{document}
