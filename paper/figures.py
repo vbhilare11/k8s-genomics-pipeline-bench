@@ -100,7 +100,8 @@ def fig_delivery():
         missed = sum(1 for v in rec if v is None)
         if missed:
             b.annotate(f"{missed} promoted", (i, 0), textcoords="offset points",
-                       xytext=(0, -18), ha="center", fontsize=8, color="crimson")
+                       xytext=(0, 6), ha="center", va="bottom", fontsize=7,
+                       rotation=90, color="crimson")
     for ax in (a, b):
         ax.set_xticks([i for i, _ in labels])
         ax.set_xticklabels([lab for _, lab in labels], fontsize=8)

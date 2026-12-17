@@ -232,6 +232,7 @@ Table~\ref{tab:e2} gives three runs per cell at a 100\% fault rate. With identic
 \caption{E2: 100\% failing release, three runs per cell.}
 \label{tab:e2}
 \centering\footnotesize
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lllr@{}}
 \toprule
 Strategy & Jobs failed (bad) & Bad image removed & Good release live\\
@@ -239,7 +240,7 @@ Strategy & Jobs failed (bad) & Bad image removed & Good release live\\
 direct + watchdog & 4, 5, 6 & +60\,s (one +91\,s) & +10\,s\\
 canary (Flagger) & 5, 5, 5 & +156\,s & +306--309\,s\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \subsection{Rollout under a partial fault (E2b)}
