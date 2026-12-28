@@ -1,8 +1,9 @@
 # VKE cluster for the multi-node campaign
 
-Creates a Vultr Kubernetes Engine cluster with two node pools: `infra` (fixed, 1 node, label `role=infra`)
-for Redis, kube-prometheus-stack, KEDA and Flagger, and `workers` (autoscaled 1-4, label `role=workers`)
-for the NGS worker pods.
+Creates a Vultr Kubernetes Engine cluster with two node pools: `infra` (fixed, 1 node) for Redis,
+kube-prometheus-stack, KEDA and Flagger, and `workers` (autoscaled 1-4) for the NGS worker pods.
+Placement uses the label VKE sets on every node of a pool, `vke.vultr.com/node-pool=<pool>`, so nodes
+added by the cluster autoscaler are eligible immediately; no manual labelling is needed.
 
 Requires Terraform >= 1.6, a Vultr API key in `VULTR_API_KEY` (never committed), the region id and a
 Kubernetes version string from `https://api.vultr.com/v2/kubernetes/versions`.

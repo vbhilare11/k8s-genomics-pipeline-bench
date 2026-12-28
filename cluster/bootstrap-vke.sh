@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Install the benchmark stack on a VKE cluster created by infra/vke (Terraform).
-# Every infra component is pinned to nodes labelled role=infra; workers use role=workers.
+# Every infra component is pinned to the VKE node pool 'infra' and workers to the pool 'workers',
+# using the label VKE sets on every node of a pool (vke.vultr.com/node-pool=<pool>), so autoscaled
+# nodes are eligible without any manual labelling.
 #
 # Env overrides (defaults match cluster/versions.lock from the single-node campaign):
 #   KPS_CHART_VERSION (92.17.1)  KEDA_CHART_VERSION (2.21.0)  FLAGGER_CHART_VERSION (latest)
@@ -15,6 +17,8 @@ KEDA_CHART_VERSION="${KEDA_CHART_VERSION:-2.21.0}"
 FLAGGER_CHART_VERSION="${FLAGGER_CHART_VERSION:-}"
 PROM_RETENTION="${PROM_RETENTION:-30d}"
 PROM_SCRAPE_INTERVAL="${PROM_SCRAPE_INTERVAL:-15s}"
+POOL_LABEL="vke.vultr.com/node-pool"
+POOL_LABEL_HELM='vke\.vultr\.com/node-pool'   # dots escaped for helm --set
 
 log() { printf '\n==> %s\n' "$*"; }
 
@@ -24,8 +28,8 @@ guard() {
     echo "current context is '${ctx}', not a VKE context. Set KUBECONFIG to infra/vke/kubeconfig-mn-vke.yaml" >&2
     exit 1
   fi
-  if ! kubectl get nodes -l role=infra --no-headers | grep -q Ready; then
-    echo "no Ready node labelled role=infra; run infra/vke/label-nodes.sh first" >&2
+  if ! kubectl get nodes -l "${POOL_LABEL}=infra" --no-headers | grep -q Ready; then
+    echo "no Ready node in the VKE pool 'infra' (label ${POOL_LABEL}=infra)" >&2
     exit 1
   fi
 }
@@ -49,10 +53,10 @@ install_monitoring() {
   helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
     --namespace monitoring --create-namespace --version "${KPS_CHART_VERSION}" \
     --set grafana.adminPassword="${grafana_password}" \
-    --set grafana.nodeSelector.role=infra \
-    --set prometheusOperator.nodeSelector.role=infra \
-    --set kube-state-metrics.nodeSelector.role=infra \
-    --set prometheus.prometheusSpec.nodeSelector.role=infra \
+    --set "grafana.nodeSelector.${POOL_LABEL_HELM}=infra" \
+    --set "prometheusOperator.nodeSelector.${POOL_LABEL_HELM}=infra" \
+    --set "kube-state-metrics.nodeSelector.${POOL_LABEL_HELM}=infra" \
+    --set "prometheus.prometheusSpec.nodeSelector.${POOL_LABEL_HELM}=infra" \
     --set prometheus.prometheusSpec.retention="${PROM_RETENTION}" \
     --set prometheus.prometheusSpec.scrapeInterval="${PROM_SCRAPE_INTERVAL}" \
     --set alertmanager.enabled=false \
@@ -63,7 +67,7 @@ install_keda() {
   log "Installing KEDA ${KEDA_CHART_VERSION} (infra pool)"
   helm upgrade --install keda kedacore/keda \
     --namespace keda --create-namespace --version "${KEDA_CHART_VERSION}" \
-    --set nodeSelector.role=infra \
+    --set "nodeSelector.${POOL_LABEL_HELM}=infra" \
     --wait --timeout 5m
 }
 
@@ -76,7 +80,7 @@ install_flagger() {
     --set meshProvider=kubernetes \
     --set metricsServer=http://monitoring-kube-prometheus-prometheus.monitoring:9090 \
     --set prometheus.install=false \
-    --set nodeSelector.role=infra \
+    --set "nodeSelector.${POOL_LABEL_HELM}=infra" \
     --wait --timeout 5m
 }
 
@@ -99,7 +103,7 @@ write_lockfile() {
     echo "container_runtime=$(kubectl get nodes -o jsonpath='{.items[0].status.nodeInfo.containerRuntimeVersion}')"
     echo "cni=calico $(kubectl -n kube-system get ds calico-node -o jsonpath='{.spec.template.spec.containers[0].image}')"
     echo "cluster_autoscaler=$(kubectl -n kube-system get deploy cluster-autoscaler -o jsonpath='{.spec.template.spec.containers[0].image}') $(kubectl -n kube-system get pod -l app=cluster-autoscaler -o jsonpath='{.items[0].status.containerStatuses[0].imageID}' 2>/dev/null)"
-    echo "node_plan_workers=$(kubectl get nodes -l role=workers -o jsonpath='{.items[0].status.capacity.cpu}cpu/{.items[0].status.capacity.memory}')"
+    echo "node_plan_workers=$(kubectl get nodes -l "${POOL_LABEL}=workers" -o jsonpath='{.items[0].status.capacity.cpu}cpu/{.items[0].status.capacity.memory}')"
     echo "helm=$(helm version --template '{{.Version}}')"
     echo "kube-prometheus-stack=$(helm -n monitoring list -o json | python3 -c 'import json,sys;print([r for r in json.load(sys.stdin) if r["name"]=="monitoring"][0]["chart"])')"
     echo "keda=$(helm -n keda list -o json | python3 -c 'import json,sys;print([r for r in json.load(sys.stdin) if r["name"]=="keda"][0]["chart"])')"
