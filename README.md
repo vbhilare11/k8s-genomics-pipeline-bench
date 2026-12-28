@@ -63,7 +63,8 @@ single 4 vCPU / 8 GB VM. `./paper/figures.py` regenerates the paper figures from
 
 ## Paper and citation
 
-Preprint (v1, 6 Dec 2026, CC BY 4.0): <https://doi.org/10.5281/zenodo.24899334>
+Preprint (v2, 27 Dec 2026, CC BY 4.0): <https://doi.org/10.5281/zenodo.25703969>
+(all versions: <https://doi.org/10.5281/zenodo.24899333>; v2 corrects one sentence in the Conclusion, see the record)
 Code and data snapshot used in the paper (release `v1.0.0-preprint`): <https://doi.org/10.5281/zenodo.24898870>
 
 ```bibtex
@@ -73,7 +74,7 @@ Code and data snapshot used in the paper (release `v1.0.0-preprint`): <https://d
                Kubernetes: An Open Benchmark of {KEDA}, {HPA} and {Flagger}},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24899334},
+  doi       = {10.5281/zenodo.25703969},
   note      = {Preprint, submitted to IEEE Access}
 }
 ```
