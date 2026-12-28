@@ -1,0 +1,12 @@
+# Data-baked variant of the NGS worker for multi-node clusters, where no hostPath
+# with the reference and reads exists on the nodes. The reference (GRCh38 chr20 +
+# bwa index) and the 200k-read sample are prepared at build time and shipped in
+# the image under /data. Image pull therefore carries the data, and first-pull
+# time on a fresh node is part of the measured cold start.
+#
+# Build arg BASE selects the code image (healthy, -broken or -flaky30 variant).
+ARG BASE=ngs-worker:0.2.2
+FROM ${BASE}
+USER 0
+RUN mkdir -p /data && DATA_DIR=/data /app/prepare-data.sh && chown -R 65532:65532 /data
+USER 65532:65532

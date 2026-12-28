@@ -1,0 +1,84 @@
+# NGS worker for the multi-node (VKE) campaign.
+# Differences from workload/k8s/worker.yaml:
+#   - image is the data-baked GHCR image (no hostPath; reference and reads live in the image)
+#   - nodeSelector role=workers keeps workers off the infra node
+#   - required pod anti-affinity on the hostname places exactly one worker per node, so the
+#     replica count equals the node count and scale-up past the current nodes must wait for
+#     the cluster autoscaler to provision a node (measured as part of cold start)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ngs-worker
+  namespace: ngs-bench
+  labels:
+    app: ngs-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ngs-worker
+  template:
+    metadata:
+      labels:
+        app: ngs-worker
+    spec:
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 600
+      nodeSelector:
+        role: workers
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchExpressions:
+                  - key: app
+                    operator: In
+                    values: [ngs-worker, ngs-worker-primary]
+      containers:
+        - name: worker
+          image: ghcr.io/vbhilare11/ngs-worker:0.3.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: NGS_REDIS_HOST
+              value: redis
+            - name: NGS_REDIS_PORT
+              value: "6379"
+            - name: THREADS
+              value: "1"
+            - name: PIPELINE_STEPS
+              value: fastp,bwa
+          ports:
+            - containerPort: 9100
+              name: metrics
+          volumeMounts:
+            - name: work
+              mountPath: /tmp/work
+          resources:
+            requests:
+              cpu: "1"
+              memory: 1Gi
+            limits:
+              cpu: "1"
+              memory: 2Gi
+      volumes:
+        - name: work
+          emptyDir:
+            sizeLimit: 2Gi
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: ngs-worker
+  namespace: ngs-bench
+  labels:
+    release: monitoring
+spec:
+  selector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values: [ngs-worker, ngs-worker-primary]
+  podMetricsEndpoints:
+    - port: metrics
+      interval: 15s

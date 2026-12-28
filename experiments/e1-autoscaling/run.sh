@@ -3,6 +3,13 @@
 # Usage: ./run.sh <keda|keda-inflight|hpa|fixed> [jobs=30] [replicate=1]
 # Env:   EXP=E1 (results subdir)  BURSTS=1  GAP=0 (seconds between bursts)
 #        NS=ngs-bench  POLL=5  TIMEOUT=3600  WORKER_IMAGE=ngs-worker:0.2.2
+#        MAX_REPLICAS=3 (replica cap for keda/hpa; fixed uses FIXED_REPLICAS, default MAX_REPLICAS)
+#        CPU_REQUEST=1  VERSIONS_LOCK=cluster/versions.lock  CLUSTER=k3s-single-node
+# Multi-node (VKE): WORKER_IMAGE=ghcr.io/vbhilare11/ngs-worker:0.3.0 MAX_REPLICAS=4
+#        VERSIONS_LOCK=cluster/versions-vke.lock CLUSTER=vke  (see cluster/bootstrap-vke.sh)
+# The timeline also records Ready nodes and Pending worker pods, and pods.csv records every
+# worker pod's phase and node each poll, so node provisioning, image pull and pod start can
+# be separated in the cold-start chain.
 # Writes results/$EXP/<mode>-n<jobs>-b<bursts>-r<rep>/{meta.json,timeline.csv,results.jsonl,events.txt}
 # Exits 1 and leaves a CONTAMINATED marker if any job finished with status=error:
 # E1 runs use a healthy image, so an error means the cluster was not in the
@@ -22,9 +29,14 @@ COOLDOWN="${COOLDOWN:-60}"           # KEDA cooldownPeriod (s)
 MIN_REPLICAS="${MIN_REPLICAS:-0}"    # KEDA minReplicaCount
 STARTUP_DELAY="${STARTUP_DELAY:-0}"  # simulated worker cold start (s)
 WORKER_IMAGE="${WORKER_IMAGE:-ngs-worker:0.2.2}"
+MAX_REPLICAS="${MAX_REPLICAS:-3}"
+FIXED_REPLICAS="${FIXED_REPLICAS:-${MAX_REPLICAS}}"
+CPU_REQUEST="${CPU_REQUEST:-1}"
+CLUSTER="${CLUSTER:-k3s-single-node}"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "${HERE}/../.." && pwd)"
+VERSIONS_LOCK="${VERSIONS_LOCK:-${ROOT}/cluster/versions.lock}"
 OUT="${ROOT}/results/${EXP}/${MODE}-n${JOBS}-b${BURSTS}-r${REP}"
 mkdir -p "${OUT}"
 
@@ -57,7 +69,7 @@ clear_scalers() {
   kubectl -n "${NS}" delete deploy ngs-worker-primary --ignore-not-found >/dev/null
   kubectl -n "${NS}" delete svc ngs-worker ngs-worker-primary ngs-worker-canary --ignore-not-found >/dev/null
   kubectl -n "${NS}" patch deploy ngs-worker -p "{\"spec\":{\"template\":{\"metadata\":{\"annotations\":{\"release\":\"baseline\"}},\"spec\":{\"containers\":[{\"name\":\"worker\",\"image\":\"${WORKER_IMAGE}\"}]}}}}" >/dev/null
-  kubectl -n "${NS}" set resources deploy/ngs-worker -c worker --requests="cpu=1,memory=1Gi" >/dev/null
+  kubectl -n "${NS}" set resources deploy/ngs-worker -c worker --requests="cpu=${CPU_REQUEST},memory=1Gi" >/dev/null
   local live; live=$(live_image)
   if [[ "${live}" != "${WORKER_IMAGE}" ]]; then
     log "clear_scalers: image is ${live}, expected ${WORKER_IMAGE}"; exit 1
@@ -66,7 +78,11 @@ clear_scalers() {
 
 tune_keda() {
   kubectl -n "${NS}" patch scaledobject ngs-worker --type=merge \
-    -p "{\"spec\":{\"cooldownPeriod\":${COOLDOWN},\"minReplicaCount\":${MIN_REPLICAS}}}" >/dev/null
+    -p "{\"spec\":{\"cooldownPeriod\":${COOLDOWN},\"minReplicaCount\":${MIN_REPLICAS},\"maxReplicaCount\":${MAX_REPLICAS}}}" >/dev/null
+}
+
+tune_hpa() {
+  kubectl -n "${NS}" patch hpa ngs-worker-cpu --type=merge -p "{\"spec\":{\"maxReplicas\":${MAX_REPLICAS}}}" >/dev/null
 }
 
 configure() {
@@ -90,22 +106,30 @@ configure() {
       clear_scalers
       kubectl -n "${NS}" scale deploy ngs-worker --replicas=1 >/dev/null
       kubectl apply -f "${HERE}/hpa-cpu.yaml" >/dev/null
+      tune_hpa
       wait_replicas 1 120
       ;;
     fixed)
       clear_scalers
-      kubectl -n "${NS}" scale deploy ngs-worker --replicas=3 >/dev/null
-      wait_replicas 3 120
+      kubectl -n "${NS}" scale deploy ngs-worker --replicas="${FIXED_REPLICAS}" >/dev/null
+      wait_replicas "${FIXED_REPLICAS}" 900
       ;;
     *) echo "unknown mode ${MODE}" >&2; exit 2 ;;
   esac
 }
 
-poller() {  # background: ts,queue_len,ready,desired every $POLL seconds
-  echo "ts,queue_len,ready_replicas,desired_replicas" > "${OUT}/timeline.csv"
+nodes_ready() { kubectl get nodes --no-headers 2>/dev/null | grep -c ' Ready' || true; }
+pods_pending() { kubectl -n "${NS}" get pods -l app=ngs-worker --field-selector=status.phase=Pending --no-headers 2>/dev/null | wc -l | tr -d ' '; }
+
+poller() {  # background: ts,queue_len,ready,desired,nodes_ready,pods_pending every $POLL seconds
+  echo "ts,queue_len,ready_replicas,desired_replicas,nodes_ready,pods_pending" > "${OUT}/timeline.csv"
+  echo "ts,pod,phase,node,pod_created,pod_started" > "${OUT}/pods.csv"
   while true; do
-    printf '%s,%s,%s,%s\n' "$(date +%s)" "$(rcli LLEN ngs:jobs | tr -d '[:space:]')" \
-      "$(ready_replicas)" "$(desired_replicas)" >> "${OUT}/timeline.csv"
+    local ts; ts=$(date +%s)
+    printf '%s,%s,%s,%s,%s,%s\n' "${ts}" "$(rcli LLEN ngs:jobs | tr -d '[:space:]')" \
+      "$(ready_replicas)" "$(desired_replicas)" "$(nodes_ready)" "$(pods_pending)" >> "${OUT}/timeline.csv"
+    kubectl -n "${NS}" get pods -l app=ngs-worker -o jsonpath="{range .items[*]}${ts},{.metadata.name},{.status.phase},{.spec.nodeName},{.metadata.creationTimestamp},{.status.startTime}{'\n'}{end}" \
+      >> "${OUT}/pods.csv" 2>/dev/null || true
     sleep "${POLL}"
   done
 }
@@ -131,7 +155,8 @@ main() {
   sha=$(git -C "${ROOT}" rev-parse HEAD)
   image=$(live_image)
   start_ts=$(date +%s.%N)
-  cp "${ROOT}/cluster/versions.lock" "${OUT}/versions.lock"
+  cp "${VERSIONS_LOCK}" "${OUT}/versions.lock"
+  kubectl get nodes -o wide > "${OUT}/nodes-start.txt"
   kubectl -n "${NS}" get deploy ngs-worker -o yaml > "${OUT}/deployment.yaml"
   log "image=${image} cpu_request=$(kubectl -n "${NS}" get deploy ngs-worker -o jsonpath='{.spec.template.spec.containers[0].resources.requests.cpu}')"
 
@@ -152,10 +177,13 @@ main() {
 
   rcli LRANGE ngs:results 0 -1 > "${OUT}/results.jsonl"
   kubectl -n "${NS}" get events --sort-by=.lastTimestamp > "${OUT}/events.txt" 2>/dev/null || true
+  kubectl get events -A --sort-by=.lastTimestamp > "${OUT}/events-all.txt" 2>/dev/null || true
+  kubectl get nodes -o wide > "${OUT}/nodes-end.txt"
   local errors; errors=$(grep -c '"status": "error"' "${OUT}/results.jsonl" || true)
   cat > "${OUT}/meta.json" << JSON
 {"experiment":"${EXP}","mode":"${MODE}","jobs":${JOBS},"bursts":${BURSTS},"gap_s":${GAP},"replicate":${REP},
- "cooldown_s":${COOLDOWN},"min_replicas":${MIN_REPLICAS},"startup_delay_s":${STARTUP_DELAY},
+ "cooldown_s":${COOLDOWN},"min_replicas":${MIN_REPLICAS},"max_replicas":${MAX_REPLICAS},"startup_delay_s":${STARTUP_DELAY},
+ "cluster":"${CLUSTER}","nodes_at_start":$(head -1 "${OUT}/timeline.csv" >/dev/null; sed -n 2p "${OUT}/timeline.csv" | cut -d, -f5),
  "image":"${image}","git_sha":"${sha}","start_ts":${start_ts},"end_ts":${end_ts},
  "makespan_s":$(python3 -c "print(round(${end_ts}-${start_ts},1))"),"completed":${done_n},"errors":${errors}}
 JSON
