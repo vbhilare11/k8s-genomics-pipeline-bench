@@ -5,3 +5,4 @@
 terraform.tfvars
 kubeconfig-*.yaml
 crash.log
+*.tfplan
