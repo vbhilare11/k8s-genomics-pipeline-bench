@@ -1,0 +1,2 @@
+region      = "ewr"
+k8s_version = "v1.36.8+1"
