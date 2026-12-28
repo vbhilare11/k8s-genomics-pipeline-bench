@@ -2,10 +2,10 @@
 # Autoscaling experiment: one run.
 # Usage: ./run.sh <keda|keda-inflight|hpa|fixed> [jobs=30] [replicate=1]
 # Env:   EXP=E1 (results subdir)  BURSTS=1  GAP=0 (seconds between bursts)
-#        NS=ngs-bench  POLL=5  TIMEOUT=3600  WORKER_IMAGE=ngs-worker:0.2.2
+#        NS=ngs-bench  POLL=5  TIMEOUT=3600  WORKER_IMAGE=ngs-worker:0.2.3
 #        MAX_REPLICAS=3 (replica cap for keda/hpa; fixed uses FIXED_REPLICAS, default MAX_REPLICAS)
 #        CPU_REQUEST=1  VERSIONS_LOCK=cluster/versions.lock  CLUSTER=k3s-single-node
-# Multi-node (VKE): WORKER_IMAGE=ghcr.io/vbhilare11/ngs-worker:0.3.0 MAX_REPLICAS=4
+# Multi-node (VKE): WORKER_IMAGE=ghcr.io/vbhilare11/ngs-worker:0.3.1 MAX_REPLICAS=4
 #        VERSIONS_LOCK=cluster/versions-vke.lock CLUSTER=vke  (see cluster/bootstrap-vke.sh)
 # The timeline also records Ready nodes and Pending worker pods, and pods.csv records every
 # worker pod's phase and node each poll, so node provisioning, image pull and pod start can
@@ -28,7 +28,7 @@ TIMEOUT="${TIMEOUT:-3600}"
 COOLDOWN="${COOLDOWN:-60}"           # KEDA cooldownPeriod (s)
 MIN_REPLICAS="${MIN_REPLICAS:-0}"    # KEDA minReplicaCount
 STARTUP_DELAY="${STARTUP_DELAY:-0}"  # simulated worker cold start (s)
-WORKER_IMAGE="${WORKER_IMAGE:-ngs-worker:0.2.2}"
+WORKER_IMAGE="${WORKER_IMAGE:-ngs-worker:0.2.3}"
 MAX_REPLICAS="${MAX_REPLICAS:-3}"
 FIXED_REPLICAS="${FIXED_REPLICAS:-${MAX_REPLICAS}}"
 CPU_REQUEST="${CPU_REQUEST:-1}"
@@ -46,9 +46,13 @@ ready_replicas() { local r; r=$(kubectl -n "${NS}" get deploy ngs-worker -o json
 desired_replicas() { local r; r=$(kubectl -n "${NS}" get deploy ngs-worker -o jsonpath='{.spec.replicas}'); echo "${r:-0}"; }
 live_image() { kubectl -n "${NS}" get deploy ngs-worker -o jsonpath='{.spec.template.spec.containers[0].image}'; }
 
-wait_replicas() {  # wait_replicas <n> <timeout_s>
+pods_total() {  # every worker pod, Terminating ones included (a Terminating pod still takes jobs until it exits)
+  kubectl -n "${NS}" get pods -l app=ngs-worker --no-headers 2>/dev/null | wc -l | tr -d ' '
+}
+
+wait_replicas() {  # wait_replicas <n> <timeout_s>: ready == desired == live pods == n
   local want="$1" limit="$2" t=0
-  while [[ "$(ready_replicas)" -ne "${want}" || "$(desired_replicas)" -ne "${want}" ]]; do
+  while [[ "$(ready_replicas)" -ne "${want}" || "$(desired_replicas)" -ne "${want}" || "$(pods_total)" -ne "${want}" ]]; do
     if (( t >= limit )); then log "timeout waiting for ${want} replicas"; return 1; fi
     sleep 5; t=$((t + 5))
   done

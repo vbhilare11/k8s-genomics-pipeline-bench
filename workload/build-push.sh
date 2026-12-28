@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Build the code images (if missing) and the data-baked images, and push the
-# data-baked images to GHCR. Usage: ./build-push.sh [code_version=0.2.2] [data_version=0.3.0]
+# data-baked images to GHCR. Usage: ./build-push.sh [code_version=0.2.3] [data_version=0.3.1]
 # Env: DATA_SRC (default /data/ngs) - the prepared reference+reads used by the single-node campaign.
 # Requires: docker, and `docker login ghcr.io` done beforehand (token with write:packages).
 set -euo pipefail
-CODE_VER="${1:-0.2.2}"
-DATA_VER="${2:-0.3.0}"
+CODE_VER="${1:-0.2.3}"
+DATA_VER="${2:-0.3.1}"
 REG="${REG:-ghcr.io/vbhilare11/ngs-worker}"
 DATA_SRC="${DATA_SRC:-/data/ngs}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
