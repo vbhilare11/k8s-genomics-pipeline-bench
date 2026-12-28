@@ -27,3 +27,4 @@ __pycache__/
 *.key
 kubeconfig
 k3s.yaml
+workload/.data-ctx/
