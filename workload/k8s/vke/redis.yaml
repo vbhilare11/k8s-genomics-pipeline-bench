@@ -17,7 +17,7 @@ spec:
         app: redis
     spec:
       nodeSelector:
-        role: infra
+        vke.vultr.com/node-pool: infra
       containers:
         - name: redis
           image: redis:7-alpine

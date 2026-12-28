@@ -1,0 +1,6 @@
+[21:32:25] E1-vke-pilot mode=keda-inflight jobs=8 bursts=1 gap=0s rep=1 -> /root/k8s-genomics-pipeline-bench/results/E1-vke-pilot/keda-inflight-n8-b1-r1
+[21:32:26] waiting for KEDA (in-flight aware) to settle at 0 (cooldown 60s)
+[21:33:03] image=ghcr.io/vbhilare11/ngs-worker:0.3.0 cpu_request=1
+[21:33:03] burst 1/1: submitting 8 jobs
+enqueued 8 jobs; queue length: 8
+[21:46:05] done: 8/8 jobs, 0 errors, makespan 781.9s
