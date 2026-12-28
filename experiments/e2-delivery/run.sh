@@ -4,7 +4,7 @@
 #   canary     : Flagger, error metric = increase(errors[1m])   (metric-template.yaml)
 #   canary-abs : Flagger, error metric = absolute error count    (metric-template-abs.yaml)
 # Env: EXP=E2 REPLICAS=2 LOAD_INTERVAL=20 PRE=90 DURATION=600 NS=ngs-bench POLL=5
-#      GOOD_IMAGE=ngs-worker:0.2.2 BAD_IMAGE=ngs-worker:0.2.2-broken
+#      GOOD_IMAGE=ngs-worker:0.2.3 BAD_IMAGE=ngs-worker:0.2.3-broken
 set -euo pipefail
 
 MODE="${1:?mode: direct|canary|canary-abs}"
@@ -17,8 +17,8 @@ PRE="${PRE:-90}"
 DURATION="${DURATION:-600}"
 NS="${NS:-ngs-bench}"
 POLL="${POLL:-5}"
-GOOD_IMAGE="${GOOD_IMAGE:-ngs-worker:0.2.2}"
-BAD_IMAGE="${BAD_IMAGE:-ngs-worker:0.2.2-broken}"
+GOOD_IMAGE="${GOOD_IMAGE:-ngs-worker:0.2.3}"
+BAD_IMAGE="${BAD_IMAGE:-ngs-worker:0.2.3-broken}"
 CPU_REQUEST="${CPU_REQUEST:-500m}"   # 2 primary + 2 canary pods must fit on a 4 vCPU node
 
 case "${MODE}" in direct|canary|canary-abs) ;; *) echo "unknown mode: ${MODE}" >&2; exit 2 ;; esac

@@ -5,6 +5,7 @@
 #             path (e.g. --build-arg DATA_DIR=/nonexistent) yields an image whose
 #             jobs all fail; used by the progressive-delivery experiment (E2).
 FROM debian:bookworm-slim
+LABEL org.opencontainers.image.source=https://github.com/vbhilare11/k8s-genomics-pipeline-bench
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \

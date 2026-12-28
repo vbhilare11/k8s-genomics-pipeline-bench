@@ -24,7 +24,7 @@ spec:
         app: ngs-worker
     spec:
       enableServiceLinks: false
-      terminationGracePeriodSeconds: 600
+      terminationGracePeriodSeconds: 180   # one job (~95 s on a 2-vCPU node) plus margin
       nodeSelector:
         vke.vultr.com/node-pool: workers
       affinity:
@@ -38,7 +38,7 @@ spec:
                     values: [ngs-worker, ngs-worker-primary]
       containers:
         - name: worker
-          image: ghcr.io/vbhilare11/ngs-worker:0.3.0
+          image: ghcr.io/vbhilare11/ngs-worker:0.3.1
           imagePullPolicy: IfNotPresent
           env:
             - name: NGS_REDIS_HOST

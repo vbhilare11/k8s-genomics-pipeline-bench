@@ -16,10 +16,10 @@ spec:
         app: ngs-worker
     spec:
       enableServiceLinks: false
-      terminationGracePeriodSeconds: 600
+      terminationGracePeriodSeconds: 180   # one job (~95 s on a 2-vCPU node) plus margin
       containers:
         - name: worker
-          image: ngs-worker:0.2.2
+          image: ngs-worker:0.2.3
           imagePullPolicy: IfNotPresent
           env:
             - name: NGS_REDIS_HOST

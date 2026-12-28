@@ -5,18 +5,33 @@ Blocks on a Redis list for jobs, runs fastp -> bwa mem -> samtools on a fixed
 public sample, records timings, pushes a result record, and exposes Prometheus
 metrics on :9100. One job at a time per process; parallelism comes from replicas.
 """
-import json
-import os
-import random
-import shutil
 import signal
-import socket
-import subprocess
 import sys
-import time
 
-import redis
-from prometheus_client import Counter, Gauge, Histogram, start_http_server
+
+def _early_stop(signum, _frame):
+    """Provisional handler: exit at once if asked to stop before main() runs."""
+    sys.exit(0)
+
+
+# Installed before the slow imports below. The worker is PID 1 in its container,
+# and PID 1 silently ignores any signal it has no handler for; a SIGTERM that
+# arrived during the imports (seen when KEDA scaled a just-rolled-out pod back
+# to zero) was dropped and the pod kept taking jobs until SIGKILL at the end of
+# terminationGracePeriodSeconds. main() replaces this with the graceful handler.
+signal.signal(signal.SIGTERM, _early_stop)
+signal.signal(signal.SIGINT, _early_stop)
+
+import json  # noqa: E402
+import os  # noqa: E402
+import random  # noqa: E402
+import shutil  # noqa: E402
+import socket  # noqa: E402
+import subprocess  # noqa: E402
+import time  # noqa: E402
+
+import redis  # noqa: E402
+from prometheus_client import Counter, Gauge, Histogram, start_http_server  # noqa: E402
 
 REDIS_HOST = os.getenv("NGS_REDIS_HOST", "redis")
 REDIS_PORT = int(os.getenv("NGS_REDIS_PORT", "6379"))
