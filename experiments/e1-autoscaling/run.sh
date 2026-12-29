@@ -5,6 +5,7 @@
 #        NS=ngs-bench  POLL=5  TIMEOUT=3600  WORKER_IMAGE=ngs-worker:0.2.3
 #        MAX_REPLICAS=3 (replica cap for keda/hpa; fixed uses FIXED_REPLICAS, default MAX_REPLICAS)
 #        CPU_REQUEST=1  VERSIONS_LOCK=cluster/versions.lock  CLUSTER=k3s-single-node
+#        SCALEDOWN_STAB=30 (HPA scale-down stabilization window, s; applies to keda, keda-inflight, hpa)
 # Multi-node (VKE): WORKER_IMAGE=ghcr.io/vbhilare11/ngs-worker:0.3.1 MAX_REPLICAS=4
 #        VERSIONS_LOCK=cluster/versions-vke.lock CLUSTER=vke  (see cluster/bootstrap-vke.sh)
 # The timeline also records Ready nodes and Pending worker pods, and pods.csv records every
@@ -33,6 +34,7 @@ MAX_REPLICAS="${MAX_REPLICAS:-3}"
 FIXED_REPLICAS="${FIXED_REPLICAS:-${MAX_REPLICAS}}"
 CPU_REQUEST="${CPU_REQUEST:-1}"
 CLUSTER="${CLUSTER:-k3s-single-node}"
+SCALEDOWN_STAB="${SCALEDOWN_STAB:-30}"  # HPA scaleDown stabilizationWindowSeconds for keda/keda-inflight/hpa (30 = single-node campaign)
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "${HERE}/../.." && pwd)"
@@ -82,11 +84,12 @@ clear_scalers() {
 
 tune_keda() {
   kubectl -n "${NS}" patch scaledobject ngs-worker --type=merge \
-    -p "{\"spec\":{\"cooldownPeriod\":${COOLDOWN},\"minReplicaCount\":${MIN_REPLICAS},\"maxReplicaCount\":${MAX_REPLICAS}}}" >/dev/null
+    -p "{\"spec\":{\"cooldownPeriod\":${COOLDOWN},\"minReplicaCount\":${MIN_REPLICAS},\"maxReplicaCount\":${MAX_REPLICAS},\"advanced\":{\"horizontalPodAutoscalerConfig\":{\"behavior\":{\"scaleDown\":{\"stabilizationWindowSeconds\":${SCALEDOWN_STAB}}}}}}}" >/dev/null
 }
 
 tune_hpa() {
-  kubectl -n "${NS}" patch hpa ngs-worker-cpu --type=merge -p "{\"spec\":{\"maxReplicas\":${MAX_REPLICAS}}}" >/dev/null
+  kubectl -n "${NS}" patch hpa ngs-worker-cpu --type=merge \
+    -p "{\"spec\":{\"maxReplicas\":${MAX_REPLICAS},\"behavior\":{\"scaleDown\":{\"stabilizationWindowSeconds\":${SCALEDOWN_STAB}}}}}" >/dev/null
 }
 
 configure() {
@@ -187,6 +190,7 @@ main() {
   cat > "${OUT}/meta.json" << JSON
 {"experiment":"${EXP}","mode":"${MODE}","jobs":${JOBS},"bursts":${BURSTS},"gap_s":${GAP},"replicate":${REP},
  "cooldown_s":${COOLDOWN},"min_replicas":${MIN_REPLICAS},"max_replicas":${MAX_REPLICAS},"startup_delay_s":${STARTUP_DELAY},
+ "scaledown_stabilization_s":${SCALEDOWN_STAB},
  "cluster":"${CLUSTER}","nodes_at_start":$(head -1 "${OUT}/timeline.csv" >/dev/null; sed -n 2p "${OUT}/timeline.csv" | cut -d, -f5),
  "image":"${image}","git_sha":"${sha}","start_ts":${start_ts},"end_ts":${end_ts},
  "makespan_s":$(python3 -c "print(round(${end_ts}-${start_ts},1))"),"completed":${done_n},"errors":${errors}}
