@@ -1,0 +1,5 @@
+{"experiment":"E1-vke-pilot","mode":"keda-inflight","jobs":8,"bursts":1,"gap_s":0,"replicate":3,
+ "cooldown_s":60,"min_replicas":0,"max_replicas":4,"startup_delay_s":0,
+ "cluster":"vke","nodes_at_start":3,
+ "image":"ghcr.io/vbhilare11/ngs-worker:0.3.1","git_sha":"9d8540b8a034915cca5672506c29f53a1fce8fde","start_ts":1798500335.329365639,"end_ts":1798500717.986095859,
+ "makespan_s":382.7,"completed":8,"errors":0}
