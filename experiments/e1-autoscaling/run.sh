@@ -194,9 +194,13 @@ main() {
   submit_pattern & local submit_pid=$!
   trap 'kill ${poller_pid} ${submit_pid} 2>/dev/null || true' EXIT
 
+  # Count only this run's results: a worker that picked up a job left by a timed-out
+  # earlier run pushes a result with another run's id prefix (E3 rep 1, fixed-n48).
+  local prefix="${EXP}-${MODE}-r${REP}-"
+  own_results() { rcli LRANGE ngs:results 0 -1 | grep -c "\"id\": \"${prefix}" || true; }
   local t=0 done_n=0
   while :; do
-    done_n=$(rcli LLEN ngs:results | tr -d '[:space:]')
+    done_n=$(own_results | tr -d '[:space:]')
     if [[ "${done_n}" -ge "${JOBS}" ]]; then break; fi
     if (( t >= TIMEOUT )); then log "timeout: ${done_n}/${JOBS} done"; break; fi
     sleep "${POLL}"; t=$((t + POLL))
@@ -205,7 +209,15 @@ main() {
   kill "${poller_pid}" "${submit_pid}" 2>/dev/null || true
   trap - EXIT
 
-  rcli LRANGE ngs:results 0 -1 > "${OUT}/results.jsonl"
+  rcli LRANGE ngs:results 0 -1 > "${OUT}/results-raw.jsonl"
+  grep "\"id\": \"${prefix}" "${OUT}/results-raw.jsonl" > "${OUT}/results.jsonl" || true
+  grep -v "\"id\": \"${prefix}" "${OUT}/results-raw.jsonl" > "${OUT}/results-foreign.jsonl" || true
+  rm -f "${OUT}/results-raw.jsonl"
+  if [[ -s "${OUT}/results-foreign.jsonl" ]]; then
+    log "warning: $(grep -c "" "${OUT}/results-foreign.jsonl") results from other runs were on the queue (kept in results-foreign.jsonl)"
+  else
+    rm -f "${OUT}/results-foreign.jsonl"
+  fi
   kubectl -n "${NS}" get events --sort-by=.lastTimestamp > "${OUT}/events.txt" 2>/dev/null || true
   kubectl get events -A --sort-by=.lastTimestamp > "${OUT}/events-all.txt" 2>/dev/null || true
   kubectl get nodes -o wide > "${OUT}/nodes-end.txt"
