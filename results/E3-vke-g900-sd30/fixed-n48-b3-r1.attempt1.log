@@ -1,0 +1,2 @@
+[09:17:26] E3-vke-g900-sd30 mode=fixed jobs=48 bursts=3 gap=900s rep=1 -> /root/k8s-genomics-pipeline-bench/results/E3-vke-g900-sd30/fixed-n48-b3-r1
+[09:32:50] timeout waiting for 4 replicas

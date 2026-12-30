@@ -1,0 +1,10 @@
+[19:25:14] E3-vke-g240-sd30 mode=hpa jobs=96 bursts=3 gap=240s rep=2 -> /root/k8s-genomics-pipeline-bench/results/E3-vke-g240-sd30/hpa-n96-b3-r2
+[19:25:52] image=ghcr.io/vbhilare11/ngs-worker:0.3.1 cpu_request=1
+[19:25:52] burst 1/3: submitting 32 jobs
+enqueued 32 jobs; queue length: 31
+[19:29:53] burst 2/3: submitting 32 jobs
+enqueued 32 jobs; queue length: 61
+[19:33:53] burst 3/3: submitting 32 jobs
+enqueued 32 jobs; queue length: 92
+[21:31:27] timeout: 61/96 done
+[21:31:28] done: 61/96 jobs, 0 errors, makespan 7536.1s

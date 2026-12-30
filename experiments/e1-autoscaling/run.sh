@@ -87,6 +87,23 @@ tune_keda() {
     -p "{\"spec\":{\"cooldownPeriod\":${COOLDOWN},\"minReplicaCount\":${MIN_REPLICAS},\"maxReplicaCount\":${MAX_REPLICAS},\"advanced\":{\"horizontalPodAutoscalerConfig\":{\"behavior\":{\"scaleDown\":{\"stabilizationWindowSeconds\":${SCALEDOWN_STAB}}}}}}}" >/dev/null
 }
 
+hpa_metrics_guard() {
+  # A CPU HPA with no metrics API (no metrics-server: VKE ships none) silently stays at
+  # minReplicas; E3 replicate 1 lost its hpa cells to this. Refuse to start until it reports a value.
+  local t=0 v=""
+  while :; do
+    v=$(kubectl -n "${NS}" get hpa ngs-worker-cpu -o jsonpath='{.status.currentMetrics[0].resource.current.averageUtilization}' 2>/dev/null || true)
+    [[ -n "${v}" ]] && break
+    if (( t >= 180 )); then
+      log "hpa: no CPU metric after ${t}s (is metrics-server installed? try: kubectl top pods); aborting"
+      kubectl -n "${NS}" describe hpa ngs-worker-cpu | grep -A6 Conditions >&2 || true
+      exit 1
+    fi
+    sleep 10; t=$((t + 10))
+  done
+  log "hpa: CPU metric live (${v}% of request)"
+}
+
 tune_hpa() {
   kubectl -n "${NS}" patch hpa ngs-worker-cpu --type=merge \
     -p "{\"spec\":{\"maxReplicas\":${MAX_REPLICAS},\"behavior\":{\"scaleDown\":{\"stabilizationWindowSeconds\":${SCALEDOWN_STAB}}}}}" >/dev/null
@@ -115,6 +132,7 @@ configure() {
       kubectl apply -f "${HERE}/hpa-cpu.yaml" >/dev/null
       tune_hpa
       wait_replicas 1 120
+      hpa_metrics_guard
       ;;
     fixed)
       clear_scalers

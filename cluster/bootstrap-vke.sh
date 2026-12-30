@@ -8,6 +8,8 @@
 #   KPS_CHART_VERSION (92.17.1)  KEDA_CHART_VERSION (2.21.0)  FLAGGER_CHART_VERSION (latest)
 #   PROM_RETENTION (30d)  PROM_SCRAPE_INTERVAL (15s)
 # Requires: KUBECONFIG pointing at the VKE cluster, helm, kubectl. Idempotent.
+# Usage: bootstrap-vke.sh [all|monitoring|metrics-server|keda|flagger|workload]  (default all)
+#   METRICS_SERVER_INSECURE_TLS=true  if `kubectl top nodes` fails with a kubelet x509 error.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -17,6 +19,9 @@ KEDA_CHART_VERSION="${KEDA_CHART_VERSION:-2.21.0}"
 FLAGGER_CHART_VERSION="${FLAGGER_CHART_VERSION:-}"
 PROM_RETENTION="${PROM_RETENTION:-30d}"
 PROM_SCRAPE_INTERVAL="${PROM_SCRAPE_INTERVAL:-15s}"
+METRICS_SERVER_CHART_VERSION="${METRICS_SERVER_CHART_VERSION:-}"
+METRICS_SERVER_INSECURE_TLS="${METRICS_SERVER_INSECURE_TLS:-false}"
+STEP="${1:-all}"
 POOL_LABEL="vke.vultr.com/node-pool"
 POOL_LABEL_HELM='vke\.vultr\.com/node-pool'   # dots escaped for helm --set
 
@@ -39,6 +44,7 @@ add_repos() {
   helm repo add prometheus-community https://prometheus-community.github.io/helm-charts >/dev/null
   helm repo add kedacore https://kedacore.github.io/charts >/dev/null
   helm repo add flagger https://flagger.app >/dev/null
+  helm repo add metrics-server https://kubernetes-sigs.github.io/metrics-server/ >/dev/null
   helm repo update >/dev/null
 }
 
@@ -61,6 +67,24 @@ install_monitoring() {
     --set prometheus.prometheusSpec.scrapeInterval="${PROM_SCRAPE_INTERVAL}" \
     --set alertmanager.enabled=false \
     --wait --timeout 10m
+}
+
+install_metrics_server() {
+  # VKE ships no metrics-server (k3s does), so a CPU HPA has no metric and never scales.
+  log "Installing metrics-server ${METRICS_SERVER_CHART_VERSION:-latest} (infra pool)"
+  local version_flag=() tls_flag=()
+  [[ -n "${METRICS_SERVER_CHART_VERSION}" ]] && version_flag=(--version "${METRICS_SERVER_CHART_VERSION}")
+  [[ "${METRICS_SERVER_INSECURE_TLS}" == "true" ]] && tls_flag=(--set 'args={--kubelet-insecure-tls}')
+  helm upgrade --install metrics-server metrics-server/metrics-server \
+    --namespace kube-system "${version_flag[@]}" "${tls_flag[@]}" \
+    --set "nodeSelector.${POOL_LABEL_HELM}=infra" \
+    --wait --timeout 5m
+  local t=0
+  until kubectl top nodes >/dev/null 2>&1; do
+    if (( t >= 180 )); then echo "metrics-server installed but 'kubectl top nodes' still fails; retry with METRICS_SERVER_INSECURE_TLS=true" >&2; exit 1; fi
+    sleep 10; t=$((t + 10))
+  done
+  kubectl top nodes
 }
 
 install_keda() {
@@ -106,6 +130,7 @@ write_lockfile() {
     echo "node_plan_workers=$(kubectl get nodes -l "${POOL_LABEL}=workers" -o jsonpath='{.items[0].status.capacity.cpu}cpu/{.items[0].status.capacity.memory}')"
     echo "helm=$(helm version --template '{{.Version}}')"
     echo "kube-prometheus-stack=$(helm -n monitoring list -o json | python3 -c 'import json,sys;print([r for r in json.load(sys.stdin) if r["name"]=="monitoring"][0]["chart"])')"
+    echo "metrics-server=$(helm -n kube-system list -o json | python3 -c 'import json,sys;print([r for r in json.load(sys.stdin) if r["name"]=="metrics-server"][0]["chart"])') insecure_tls=${METRICS_SERVER_INSECURE_TLS}"
     echo "keda=$(helm -n keda list -o json | python3 -c 'import json,sys;print([r for r in json.load(sys.stdin) if r["name"]=="keda"][0]["chart"])')"
     echo "flagger=$(helm -n flagger-system list -o json | python3 -c 'import json,sys;print([r for r in json.load(sys.stdin) if r["name"]=="flagger"][0]["chart"])')"
     echo "worker_image=$(kubectl -n ngs-bench get deploy ngs-worker -o jsonpath='{.spec.template.spec.containers[0].image}')"
@@ -119,5 +144,15 @@ verify() {
   kubectl get pods -A -o custom-columns='NS:.metadata.namespace,POD:.metadata.name,NODE:.spec.nodeName' | grep -E 'monitoring|keda|flagger|ngs-bench'
 }
 
-guard; add_repos; install_monitoring; install_keda; install_flagger; deploy_workload; write_lockfile; verify
+guard; add_repos
+case "${STEP}" in
+  all)            install_monitoring; install_metrics_server; install_keda; install_flagger; deploy_workload ;;
+  monitoring)     install_monitoring ;;
+  metrics-server) install_metrics_server ;;
+  keda)           install_keda ;;
+  flagger)        install_flagger ;;
+  workload)       deploy_workload ;;
+  *) echo "unknown step ${STEP}" >&2; exit 2 ;;
+esac
+write_lockfile; verify
 log "Done."
