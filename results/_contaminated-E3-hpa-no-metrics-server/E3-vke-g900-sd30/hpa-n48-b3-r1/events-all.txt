@@ -1,0 +1,17 @@
+NAMESPACE     LAST SEEN   TYPE      REASON                    OBJECT                                          MESSAGE
+default       60m         Normal    ScaleDown                 node/workers-e841824aa150                       marked the node as toBeDeleted/unschedulable
+kube-system   60m         Normal    ScaleDownEmpty            configmap/cluster-autoscaler-status             Scale-down: removing empty node "workers-e841824aa150"
+default       60m         Normal    NodeNotSchedulable        node/workers-e841824aa150                       Node workers-e841824aa150 status is now: NodeNotSchedulable
+kube-system   60m         Normal    ScaleDownEmpty            configmap/cluster-autoscaler-status             Scale-down: empty node workers-e841824aa150 removed
+kube-system   59m         Warning   NodeNotReady              pod/csi-vultr-node-pwpx5                        Node is not ready
+default       59m         Normal    NodeNotReady              node/workers-e841824aa150                       Node workers-e841824aa150 status is now: NodeNotReady
+kube-system   59m         Warning   NodeNotReady              pod/calico-node-kmdtj                           Node is not ready
+monitoring    59m         Warning   NodeNotReady              pod/monitoring-prometheus-node-exporter-h4w8x   Node is not ready
+kube-system   59m         Warning   NodeNotReady              pod/kube-proxy-8rkdw                            Node is not ready
+kube-system   59m         Warning   NodeNotReady              pod/konnectivity-agent-74jcw                    Node is not ready
+default       59m         Normal    DeletingNode              node/workers-e841824aa150                       Deleting node workers-e841824aa150 because it does not exist in the cloud provider
+default       59m         Normal    RemovingNode              node/workers-e841824aa150                       Node workers-e841824aa150 event: Removing Node workers-e841824aa150 from Controller
+kube-system   59m         Normal    ScalingReplicaSet         deployment/calico-typha                         Scaled down replica set calico-typha-654449d68 from 2 to 1
+kube-system   59m         Normal    SuccessfulDelete          replicaset/calico-typha-654449d68               Deleted pod: calico-typha-654449d68-s6d9m
+kube-system   59m         Normal    Killing                   pod/calico-typha-654449d68-s6d9m                Stopping container calico-typha
+ngs-bench     22s         Warning   FailedGetResourceMetric   horizontalpodautoscaler/ngs-worker-cpu          failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server could not find the requested resource (get pods.metrics.k8s.io)

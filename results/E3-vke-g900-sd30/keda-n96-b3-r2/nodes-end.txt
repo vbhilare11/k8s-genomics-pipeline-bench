@@ -1,0 +1,6 @@
+NAME                   STATUS   ROLES    AGE    VERSION   INTERNAL-IP   EXTERNAL-IP      OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+infra-8aff42701383     Ready    <none>   22h    v1.36.8   10.1.96.4     45.63.0.174      Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.4.3
+workers-3ef98cd964be   Ready    <none>   162m   v1.36.8   10.1.96.5     149.28.51.153    Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.4.3
+workers-6dff9417a78e   Ready    <none>   162m   v1.36.8   10.1.96.7     64.176.215.180   Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.4.3
+workers-7b7a34fd9d60   Ready    <none>   10h    v1.36.8   10.1.96.8     149.28.228.237   Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.4.3
+workers-f0b5364b8876   Ready    <none>   162m   v1.36.8   10.1.96.6     45.63.3.135      Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.4.3

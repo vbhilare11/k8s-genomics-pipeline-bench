@@ -1,0 +1,332 @@
+NAMESPACE     LAST SEEN   TYPE      REASON                       OBJECT                                          MESSAGE
+ngs-bench     33m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-r28xr                 0/5 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s), 3 Insufficient cpu. no new claims to deallocate, preemption: 0/5 nodes are available: 2 Preemption is not helpful for scheduling, 3 No preemption victims found for incoming pod.
+ngs-bench     21m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-xcvkn                 Successfully assigned ngs-bench/ngs-worker-58b59db5f8-xcvkn to workers-2ac3283f3028
+kube-system   33m         Normal    Scheduled                    pod/calico-typha-654449d68-s6d9m                Successfully assigned kube-system/calico-typha-654449d68-s6d9m to workers-7e2de2ff08a0
+ngs-bench     33m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-knzdn                 0/3 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+ngs-bench     34m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-knzdn                 0/3 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+ngs-bench     36m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-knzdn                 0/2 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+ngs-bench     33m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-knzdn                 0/5 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 3 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/5 nodes are available: 1 No preemption victims found for incoming pod, 4 Preemption is not helpful for scheduling.
+ngs-bench     33m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-knzdn                 Successfully assigned ngs-bench/ngs-worker-58b59db5f8-knzdn to workers-7e2de2ff08a0
+default       33m         Normal    Starting                     node/workers-5ceb68772872                       
+ngs-bench     6m52s       Normal    KEDAScaleTargetActivated     scaledobject/ngs-worker                         Scaled apps/v1.Deployment ngs-bench/ngs-worker from 0 to 1, triggered by s0-redis-ngs-jobs
+ngs-bench     21m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-l4v6n                 Successfully assigned ngs-bench/ngs-worker-58b59db5f8-l4v6n to workers-e841824aa150
+ngs-bench     21m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-klwdq                 Successfully assigned ngs-bench/ngs-worker-58b59db5f8-klwdq to workers-7e2de2ff08a0
+ngs-bench     21m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-n9xf6                 Successfully assigned ngs-bench/ngs-worker-58b59db5f8-n9xf6 to workers-5ceb68772872
+ngs-bench     6m52s       Normal    Scheduled                    pod/ngs-worker-58b59db5f8-p85q8                 Successfully assigned ngs-bench/ngs-worker-58b59db5f8-p85q8 to workers-7e2de2ff08a0
+ngs-bench     6m42s       Normal    Scheduled                    pod/ngs-worker-58b59db5f8-bbnsx                 Successfully assigned ngs-bench/ngs-worker-58b59db5f8-bbnsx to workers-e841824aa150
+ngs-bench     34m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-r28xr                 0/3 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+ngs-bench     33m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-r28xr                 0/3 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+ngs-bench     6m42s       Normal    Scheduled                    pod/ngs-worker-58b59db5f8-b9l69                 Successfully assigned ngs-bench/ngs-worker-58b59db5f8-b9l69 to workers-5ceb68772872
+ngs-bench     33m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-r28xr                 0/4 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 2 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 1 No preemption victims found for incoming pod, 3 Preemption is not helpful for scheduling.
+monitoring    33m         Normal    Scheduled                    pod/monitoring-prometheus-node-exporter-t8t4h   Successfully assigned monitoring/monitoring-prometheus-node-exporter-t8t4h to workers-7e2de2ff08a0
+ngs-bench     33m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-r28xr                 0/5 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 3 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/5 nodes are available: 1 No preemption victims found for incoming pod, 4 Preemption is not helpful for scheduling.
+monitoring    33m         Normal    Scheduled                    pod/monitoring-prometheus-node-exporter-h8h22   Successfully assigned monitoring/monitoring-prometheus-node-exporter-h8h22 to workers-5ceb68772872
+monitoring    34m         Normal    Scheduled                    pod/monitoring-prometheus-node-exporter-h4w8x   Successfully assigned monitoring/monitoring-prometheus-node-exporter-h4w8x to workers-e841824aa150
+kube-system   33m         Normal    Scheduled                    pod/kube-proxy-9qc7r                            Successfully assigned kube-system/kube-proxy-9qc7r to workers-5ceb68772872
+default       33m         Normal    Starting                     node/workers-7e2de2ff08a0                       
+kube-system   34m         Normal    Scheduled                    pod/kube-proxy-8rkdw                            Successfully assigned kube-system/kube-proxy-8rkdw to workers-e841824aa150
+kube-system   33m         Normal    Scheduled                    pod/kube-proxy-6p9xx                            Successfully assigned kube-system/kube-proxy-6p9xx to workers-7e2de2ff08a0
+ngs-bench     33m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-knzdn                 0/4 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 2 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 1 No preemption victims found for incoming pod, 3 Preemption is not helpful for scheduling.
+ngs-bench     33m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-r28xr                 0/5 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s), 3 Insufficient cpu. no new claims to deallocate, preemption: 0/5 nodes are available: 2 Preemption is not helpful for scheduling, 3 No preemption victims found for incoming pod.
+ngs-bench     33m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-r28xr                 Successfully assigned ngs-bench/ngs-worker-58b59db5f8-r28xr to workers-5ceb68772872
+ngs-bench     6m42s       Normal    Scheduled                    pod/ngs-worker-58b59db5f8-rbzvm                 Successfully assigned ngs-bench/ngs-worker-58b59db5f8-rbzvm to workers-2ac3283f3028
+ngs-bench     36m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-v6dv6                 Successfully assigned ngs-bench/ngs-worker-58b59db5f8-v6dv6 to workers-2ac3283f3028
+kube-system   33m         Normal    Scheduled                    pod/konnectivity-agent-rrs67                    Successfully assigned kube-system/konnectivity-agent-rrs67 to workers-5ceb68772872
+kube-system   33m         Normal    Scheduled                    pod/konnectivity-agent-gscnc                    Successfully assigned kube-system/konnectivity-agent-gscnc to workers-7e2de2ff08a0
+ngs-bench     36m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-zrfl9                 0/2 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+kube-system   34m         Normal    Scheduled                    pod/konnectivity-agent-74jcw                    Successfully assigned kube-system/konnectivity-agent-74jcw to workers-e841824aa150
+kube-system   33m         Normal    Scheduled                    pod/csi-vultr-node-vw7jm                        Successfully assigned kube-system/csi-vultr-node-vw7jm to workers-7e2de2ff08a0
+kube-system   34m         Normal    Scheduled                    pod/csi-vultr-node-pwpx5                        Successfully assigned kube-system/csi-vultr-node-pwpx5 to workers-e841824aa150
+kube-system   33m         Normal    Scheduled                    pod/csi-vultr-node-k9brb                        Successfully assigned kube-system/csi-vultr-node-k9brb to workers-5ceb68772872
+ngs-bench     36m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-r28xr                 0/2 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+default       33m         Normal    Starting                     node/workers-e841824aa150                       
+kube-system   34m         Normal    Scheduled                    pod/calico-typha-654449d68-gpsk8                Successfully assigned kube-system/calico-typha-654449d68-gpsk8 to workers-e841824aa150
+kube-system   33m         Normal    Scheduled                    pod/calico-node-ccmdq                           Successfully assigned kube-system/calico-node-ccmdq to workers-7e2de2ff08a0
+ngs-bench     34m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-zrfl9                 0/3 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+ngs-bench     33m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-zrfl9                 0/3 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+ngs-bench     33m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-zrfl9                 0/4 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 2 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 1 No preemption victims found for incoming pod, 3 Preemption is not helpful for scheduling.
+ngs-bench     33m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-zrfl9                 0/5 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 3 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/5 nodes are available: 1 No preemption victims found for incoming pod, 4 Preemption is not helpful for scheduling.
+ngs-bench     33m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-zrfl9                 Successfully assigned ngs-bench/ngs-worker-58b59db5f8-zrfl9 to workers-e841824aa150
+kube-system   33m         Normal    Scheduled                    pod/calico-node-vg989                           Successfully assigned kube-system/calico-node-vg989 to workers-5ceb68772872
+ngs-bench     37m         Normal    KEDAScalersStopped           scaledobject/ngs-worker                         Stopped scalers watch
+ngs-bench     37m         Warning   ScaledObjectDeleted          scaledobject/ngs-worker                         ScaledObject was deleted
+ngs-bench     37m         Normal    KEDAScalersStarted           scaledobject/ngs-worker                         Scaler redis is built
+ngs-bench     37m         Normal    KEDAScalersStarted           scaledobject/ngs-worker                         Started scalers watch
+ngs-bench     37m         Normal    ScaledObjectReady            scaledobject/ngs-worker                         ScaledObject is ready for scaling
+kube-system   34m         Normal    Scheduled                    pod/calico-node-kmdtj                           Successfully assigned kube-system/calico-node-kmdtj to workers-e841824aa150
+ngs-bench     37m         Normal    ScaledObjectReady            scaledobject/ngs-worker                         ScaledObject is ready for scaling
+ngs-bench     37m         Normal    KEDAScalersStarted           scaledobject/ngs-worker                         Scaler redis is built
+ngs-bench     36m         Normal    KEDAScaleTargetActivated     scaledobject/ngs-worker                         Scaled apps/v1.Deployment ngs-bench/ngs-worker from 0 to 1, triggered by s0-redis-ngs-jobs
+ngs-bench     13m         Normal    KEDAScaleTargetDeactivated   scaledobject/ngs-worker                         Deactivated apps/v1.Deployment ngs-bench/ngs-worker from 4 to 0
+ngs-bench     21m         Normal    KEDAScaleTargetActivated     scaledobject/ngs-worker                         Scaled apps/v1.Deployment ngs-bench/ngs-worker from 0 to 1, triggered by s0-redis-ngs-jobs
+ngs-bench     26m         Normal    KEDAScaleTargetDeactivated   scaledobject/ngs-worker                         Deactivated apps/v1.Deployment ngs-bench/ngs-worker from 4 to 0
+ngs-bench     36m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8                Created pod: ngs-worker-58b59db5f8-v6dv6
+ngs-bench     36m         Normal    Started                      pod/ngs-worker-58b59db5f8-v6dv6                 Container started
+ngs-bench     36m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-v6dv6                 Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench     36m         Normal    Created                      pod/ngs-worker-58b59db5f8-v6dv6                 Container created
+ngs-bench     36m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8                Created pod: ngs-worker-58b59db5f8-knzdn
+ngs-bench     36m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8                Created pod: ngs-worker-58b59db5f8-zrfl9
+ngs-bench     36m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8                Created pod: ngs-worker-58b59db5f8-r28xr
+ngs-bench     36m         Normal    TriggeredScaleUp             pod/ngs-worker-58b59db5f8-zrfl9                 pod triggered scale-up: [{8d2051c9-4d7b-45f8-905e-7bdf2b99e07f 1->4 (max: 4)}]
+kube-system   36m         Normal    ScaledUpGroup                configmap/cluster-autoscaler-status             Scale-up: setting group 8d2051c9-4d7b-45f8-905e-7bdf2b99e07f size to 4 instead of 1 (max: 4)
+ngs-bench     36m         Normal    TriggeredScaleUp             pod/ngs-worker-58b59db5f8-knzdn                 pod triggered scale-up: [{8d2051c9-4d7b-45f8-905e-7bdf2b99e07f 1->4 (max: 4)}]
+kube-system   36m         Normal    ScaledUpGroup                configmap/cluster-autoscaler-status             Scale-up: group 8d2051c9-4d7b-45f8-905e-7bdf2b99e07f size set to 4 instead of 1 (max: 4)
+ngs-bench     36m         Normal    TriggeredScaleUp             pod/ngs-worker-58b59db5f8-r28xr                 pod triggered scale-up: [{8d2051c9-4d7b-45f8-905e-7bdf2b99e07f 1->4 (max: 4)}]
+default       34m         Normal    NodeHasNoDiskPressure        node/workers-e841824aa150                       Node workers-e841824aa150 status is now: NodeHasNoDiskPressure
+default       34m         Warning   InvalidDiskCapacity          node/workers-e841824aa150                       invalid capacity 0 on image filesystem
+default       34m         Warning   InvalidDiskCapacity          node/workers-e841824aa150                       invalid capacity 0 on image filesystem
+default       34m         Normal    NodeHasNoDiskPressure        node/workers-e841824aa150                       Node workers-e841824aa150 status is now: NodeHasNoDiskPressure
+default       34m         Normal    NodeHasSufficientPID         node/workers-e841824aa150                       Node workers-e841824aa150 status is now: NodeHasSufficientPID
+default       34m         Normal    Starting                     node/workers-e841824aa150                       Starting kubelet.
+default       34m         Normal    NodeHasSufficientMemory      node/workers-e841824aa150                       Node workers-e841824aa150 status is now: NodeHasSufficientMemory
+default       34m         Normal    NodeHasSufficientMemory      node/workers-e841824aa150                       Node workers-e841824aa150 status is now: NodeHasSufficientMemory
+default       34m         Normal    NodeAllocatableEnforced      node/workers-e841824aa150                       Updated Node Allocatable limit across pods
+default       34m         Normal    NodeAllocatableEnforced      node/workers-e841824aa150                       Updated Node Allocatable limit across pods
+default       34m         Normal    NodeHasSufficientPID         node/workers-e841824aa150                       Node workers-e841824aa150 status is now: NodeHasSufficientPID
+default       34m         Normal    Starting                     node/workers-e841824aa150                       Starting kubelet.
+kube-system   34m         Normal    SuccessfulCreate             daemonset/konnectivity-agent                    Created pod: konnectivity-agent-74jcw
+kube-system   34m         Normal    SuccessfulCreate             daemonset/csi-vultr-node                        Created pod: csi-vultr-node-pwpx5
+kube-system   34m         Normal    SuccessfulCreate             daemonset/kube-proxy                            Created pod: kube-proxy-8rkdw
+default       34m         Normal    Synced                       node/workers-e841824aa150                       Node synced successfully
+monitoring    34m         Normal    SuccessfulCreate             daemonset/monitoring-prometheus-node-exporter   Created pod: monitoring-prometheus-node-exporter-h4w8x
+kube-system   34m         Normal    SuccessfulCreate             daemonset/calico-node                           Created pod: calico-node-kmdtj
+monitoring    34m         Normal    Pulling                      pod/monitoring-prometheus-node-exporter-h4w8x   Pulling image "quay.io/prometheus/node-exporter:v1.12.1-distroless"
+kube-system   34m         Normal    Pulling                      pod/kube-proxy-8rkdw                            Pulling image "registry.k8s.io/kube-proxy:v1.36.8"
+kube-system   34m         Normal    Pulling                      pod/csi-vultr-node-pwpx5                        Pulling image "registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.7.0"
+kube-system   34m         Normal    Pulling                      pod/calico-node-kmdtj                           Pulling image "quay.io/calico/calico:v3.33.1"
+default       34m         Normal    RegisteredNode               node/workers-e841824aa150                       Node workers-e841824aa150 event: Registered Node workers-e841824aa150 in Controller
+kube-system   34m         Normal    Started                      pod/calico-node-kmdtj                           Container started
+kube-system   34m         Normal    Pulled                       pod/calico-node-kmdtj                           Successfully pulled image "quay.io/calico/calico:v3.33.1" in 4.311s (4.311s including waiting). Image size: 94310676 bytes.
+kube-system   34m         Normal    Created                      pod/calico-node-kmdtj                           Container created
+kube-system   34m         Normal    Pulled                       pod/calico-typha-654449d68-gpsk8                Container image "quay.io/calico/calico:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   34m         Normal    SuccessfulCreate             replicaset/calico-typha-654449d68               Created pod: calico-typha-654449d68-gpsk8
+kube-system   34m         Normal    ScalingReplicaSet            deployment/calico-typha                         Scaled up replica set calico-typha-654449d68 from 1 to 2
+kube-system   33m         Normal    SuccessfulCreate             daemonset/calico-node                           Created pod: calico-node-vg989
+kube-system   33m         Normal    SuccessfulCreate             daemonset/kube-proxy                            Created pod: kube-proxy-9qc7r
+default       33m         Normal    Synced                       node/workers-5ceb68772872                       Node synced successfully
+default       33m         Normal    NodeAllocatableEnforced      node/workers-5ceb68772872                       Updated Node Allocatable limit across pods
+kube-system   33m         Normal    Pulling                      pod/csi-vultr-node-pwpx5                        Pulling image "vultr/vultr-csi:v0.19.1"
+kube-system   33m         Normal    SuccessfulCreate             daemonset/csi-vultr-node                        Created pod: csi-vultr-node-k9brb
+default       33m         Normal    NodeHasNoDiskPressure        node/workers-5ceb68772872                       Node workers-5ceb68772872 status is now: NodeHasNoDiskPressure
+monitoring    33m         Normal    SuccessfulCreate             daemonset/monitoring-prometheus-node-exporter   Created pod: monitoring-prometheus-node-exporter-h8h22
+kube-system   33m         Normal    Started                      pod/csi-vultr-node-pwpx5                        Container started
+kube-system   33m         Normal    Created                      pod/csi-vultr-node-pwpx5                        Container created
+kube-system   33m         Normal    Pulled                       pod/csi-vultr-node-pwpx5                        Successfully pulled image "registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.7.0" in 1.305s (5.55s including waiting). Image size: 10147874 bytes.
+kube-system   33m         Normal    Created                      pod/calico-typha-654449d68-gpsk8                Container created
+kube-system   33m         Normal    Started                      pod/calico-typha-654449d68-gpsk8                Container started
+kube-system   33m         Normal    SuccessfulCreate             daemonset/konnectivity-agent                    Created pod: konnectivity-agent-rrs67
+default       33m         Normal    NodeHasSufficientMemory      node/workers-5ceb68772872                       Node workers-5ceb68772872 status is now: NodeHasSufficientMemory
+default       33m         Normal    NodeHasSufficientPID         node/workers-5ceb68772872                       Node workers-5ceb68772872 status is now: NodeHasSufficientPID
+default       33m         Warning   InvalidDiskCapacity          node/workers-5ceb68772872                       invalid capacity 0 on image filesystem
+default       33m         Normal    Starting                     node/workers-5ceb68772872                       Starting kubelet.
+default       33m         Normal    RegisteredNode               node/workers-7e2de2ff08a0                       Node workers-7e2de2ff08a0 event: Registered Node workers-7e2de2ff08a0 in Controller
+default       33m         Warning   InvalidDiskCapacity          node/workers-7e2de2ff08a0                       invalid capacity 0 on image filesystem
+kube-system   33m         Normal    SuccessfulCreate             daemonset/kube-proxy                            Created pod: kube-proxy-6p9xx
+default       33m         Normal    RegisteredNode               node/workers-5ceb68772872                       Node workers-5ceb68772872 event: Registered Node workers-5ceb68772872 in Controller
+kube-system   33m         Normal    SuccessfulCreate             daemonset/csi-vultr-node                        Created pod: csi-vultr-node-vw7jm
+default       33m         Normal    Synced                       node/workers-7e2de2ff08a0                       Node synced successfully
+default       33m         Normal    NodeAllocatableEnforced      node/workers-7e2de2ff08a0                       Updated Node Allocatable limit across pods
+default       33m         Normal    NodeHasSufficientPID         node/workers-7e2de2ff08a0                       Node workers-7e2de2ff08a0 status is now: NodeHasSufficientPID
+kube-system   33m         Normal    SuccessfulCreate             daemonset/calico-node                           Created pod: calico-node-ccmdq
+default       33m         Normal    Starting                     node/workers-7e2de2ff08a0                       Starting kubelet.
+kube-system   33m         Normal    SuccessfulCreate             daemonset/konnectivity-agent                    Created pod: konnectivity-agent-gscnc
+default       33m         Normal    NodeHasSufficientMemory      node/workers-7e2de2ff08a0                       Node workers-7e2de2ff08a0 status is now: NodeHasSufficientMemory
+monitoring    33m         Normal    SuccessfulCreate             daemonset/monitoring-prometheus-node-exporter   Created pod: monitoring-prometheus-node-exporter-t8t4h
+default       33m         Normal    NodeHasNoDiskPressure        node/workers-7e2de2ff08a0                       Node workers-7e2de2ff08a0 status is now: NodeHasNoDiskPressure
+kube-system   33m         Normal    Pulled                       pod/kube-proxy-8rkdw                            Successfully pulled image "registry.k8s.io/kube-proxy:v1.36.8" in 1.901s (7.394s including waiting). Image size: 30117035 bytes.
+kube-system   33m         Normal    Created                      pod/kube-proxy-8rkdw                            Container created
+kube-system   33m         Normal    Started                      pod/kube-proxy-8rkdw                            Container started
+monitoring    33m         Normal    Pulled                       pod/monitoring-prometheus-node-exporter-h4w8x   Successfully pulled image "quay.io/prometheus/node-exporter:v1.12.1-distroless" in 1.362s (8.715s including waiting). Image size: 13123706 bytes.
+kube-system   33m         Normal    Pulling                      pod/csi-vultr-node-k9brb                        Pulling image "registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.7.0"
+monitoring    33m         Normal    Created                      pod/monitoring-prometheus-node-exporter-h4w8x   Container created
+kube-system   33m         Normal    Pulling                      pod/kube-proxy-9qc7r                            Pulling image "registry.k8s.io/kube-proxy:v1.36.8"
+monitoring    33m         Normal    Pulling                      pod/monitoring-prometheus-node-exporter-h8h22   Pulling image "quay.io/prometheus/node-exporter:v1.12.1-distroless"
+kube-system   33m         Normal    Pulling                      pod/calico-node-vg989                           Pulling image "quay.io/calico/calico:v3.33.1"
+monitoring    33m         Normal    Started                      pod/monitoring-prometheus-node-exporter-h4w8x   Container started
+kube-system   33m         Normal    Pulled                       pod/csi-vultr-node-k9brb                        Successfully pulled image "registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.7.0" in 1.301s (1.303s including waiting). Image size: 10147874 bytes.
+kube-system   33m         Normal    Pulling                      pod/csi-vultr-node-k9brb                        Pulling image "vultr/vultr-csi:v0.19.1"
+kube-system   33m         Normal    Started                      pod/csi-vultr-node-k9brb                        Container started
+kube-system   33m         Normal    Created                      pod/csi-vultr-node-k9brb                        Container created
+kube-system   33m         Normal    Started                      pod/csi-vultr-node-pwpx5                        Container started
+kube-system   33m         Normal    Created                      pod/csi-vultr-node-pwpx5                        Container created
+kube-system   33m         Normal    Pulled                       pod/csi-vultr-node-pwpx5                        Successfully pulled image "vultr/vultr-csi:v0.19.1" in 2.334s (5.487s including waiting). Image size: 30290638 bytes.
+default       33m         Normal    Starting                     node/workers-7e2de2ff08a0                       Starting kubelet.
+default       33m         Normal    NodeHasSufficientPID         node/workers-7e2de2ff08a0                       Node workers-7e2de2ff08a0 status is now: NodeHasSufficientPID
+default       33m         Normal    NodeHasNoDiskPressure        node/workers-7e2de2ff08a0                       Node workers-7e2de2ff08a0 status is now: NodeHasNoDiskPressure
+default       33m         Warning   InvalidDiskCapacity          node/workers-7e2de2ff08a0                       invalid capacity 0 on image filesystem
+default       33m         Normal    NodeAllocatableEnforced      node/workers-7e2de2ff08a0                       Updated Node Allocatable limit across pods
+default       33m         Normal    NodeHasSufficientMemory      node/workers-7e2de2ff08a0                       Node workers-7e2de2ff08a0 status is now: NodeHasSufficientMemory
+kube-system   33m         Normal    Created                      pod/calico-node-vg989                           Container created
+kube-system   33m         Normal    Started                      pod/calico-node-vg989                           Container started
+kube-system   33m         Normal    Pulling                      pod/kube-proxy-6p9xx                            Pulling image "registry.k8s.io/kube-proxy:v1.36.8"
+kube-system   33m         Normal    Pulling                      pod/csi-vultr-node-vw7jm                        Pulling image "registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.7.0"
+kube-system   33m         Normal    Pulled                       pod/calico-node-vg989                           Successfully pulled image "quay.io/calico/calico:v3.33.1" in 4.504s (5.537s including waiting). Image size: 94310676 bytes.
+monitoring    33m         Normal    Pulling                      pod/monitoring-prometheus-node-exporter-t8t4h   Pulling image "quay.io/prometheus/node-exporter:v1.12.1-distroless"
+kube-system   33m         Normal    Pulling                      pod/calico-node-ccmdq                           Pulling image "quay.io/calico/calico:v3.33.1"
+kube-system   33m         Normal    Pulled                       pod/kube-proxy-9qc7r                            Successfully pulled image "registry.k8s.io/kube-proxy:v1.36.8" in 2.259s (7.632s including waiting). Image size: 30117035 bytes.
+kube-system   33m         Normal    Pulled                       pod/kube-proxy-6p9xx                            Successfully pulled image "registry.k8s.io/kube-proxy:v1.36.8" in 3.28s (3.28s including waiting). Image size: 30117035 bytes.
+kube-system   33m         Normal    Created                      pod/kube-proxy-9qc7r                            Container created
+kube-system   33m         Normal    Started                      pod/kube-proxy-9qc7r                            Container started
+kube-system   33m         Normal    Created                      pod/kube-proxy-6p9xx                            Container created
+kube-system   33m         Normal    Started                      pod/kube-proxy-6p9xx                            Container started
+monitoring    33m         Normal    Pulled                       pod/monitoring-prometheus-node-exporter-h8h22   Successfully pulled image "quay.io/prometheus/node-exporter:v1.12.1-distroless" in 1.47s (8.974s including waiting). Image size: 13123706 bytes.
+monitoring    33m         Normal    Created                      pod/monitoring-prometheus-node-exporter-h8h22   Container created
+monitoring    33m         Normal    Started                      pod/monitoring-prometheus-node-exporter-h8h22   Container started
+kube-system   33m         Normal    Created                      pod/csi-vultr-node-vw7jm                        Container created
+kube-system   33m         Normal    Pulled                       pod/csi-vultr-node-vw7jm                        Successfully pulled image "registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.7.0" in 1.764s (5.033s including waiting). Image size: 10147874 bytes.
+kube-system   33m         Normal    Pulling                      pod/csi-vultr-node-vw7jm                        Pulling image "vultr/vultr-csi:v0.19.1"
+kube-system   33m         Normal    Started                      pod/csi-vultr-node-vw7jm                        Container started
+kube-system   33m         Normal    Started                      pod/csi-vultr-node-k9brb                        Container started
+kube-system   33m         Normal    Pulled                       pod/csi-vultr-node-k9brb                        Successfully pulled image "vultr/vultr-csi:v0.19.1" in 4.966s (13.056s including waiting). Image size: 30290638 bytes.
+kube-system   33m         Normal    Created                      pod/csi-vultr-node-k9brb                        Container created
+kube-system   33m         Normal    Created                      pod/calico-node-ccmdq                           Container created
+kube-system   33m         Normal    Pulled                       pod/calico-node-ccmdq                           Successfully pulled image "quay.io/calico/calico:v3.33.1" in 6.729s (11.736s including waiting). Image size: 94310676 bytes.
+kube-system   33m         Normal    Started                      pod/calico-node-ccmdq                           Container started
+kube-system   33m         Normal    Pulling                      pod/calico-node-ccmdq                           Pulling image "quay.io/calico/third-party-cni-plugins:v3.33.1"
+monitoring    33m         Normal    Started                      pod/monitoring-prometheus-node-exporter-t8t4h   Container started
+monitoring    33m         Normal    Pulled                       pod/monitoring-prometheus-node-exporter-t8t4h   Successfully pulled image "quay.io/prometheus/node-exporter:v1.12.1-distroless" in 3.055s (14.728s including waiting). Image size: 13123706 bytes.
+monitoring    33m         Normal    Created                      pod/monitoring-prometheus-node-exporter-t8t4h   Container created
+kube-system   33m         Warning   Unhealthy                    pod/calico-typha-654449d68-gpsk8                Readiness probe failed: Get "http://127.0.0.1:9098/readiness": dial tcp 127.0.0.1:9098: connect: connection refused
+kube-system   33m         Normal    Created                      pod/csi-vultr-node-vw7jm                        Container created
+kube-system   33m         Normal    Pulled                       pod/csi-vultr-node-vw7jm                        Successfully pulled image "vultr/vultr-csi:v0.19.1" in 2.41s (11.782s including waiting). Image size: 30290638 bytes.
+kube-system   33m         Normal    Started                      pod/csi-vultr-node-vw7jm                        Container started
+kube-system   33m         Normal    Pulled                       pod/calico-node-ccmdq                           Successfully pulled image "quay.io/calico/third-party-cni-plugins:v3.33.1" in 1.656s (5.118s including waiting). Image size: 18598449 bytes.
+kube-system   33m         Normal    Created                      pod/calico-node-ccmdq                           Container created
+kube-system   33m         Normal    Pulling                      pod/calico-node-kmdtj                           Pulling image "quay.io/calico/third-party-cni-plugins:v3.33.1"
+kube-system   33m         Normal    SuccessfulCreate             replicaset/calico-typha-654449d68               Created pod: calico-typha-654449d68-s6d9m
+kube-system   33m         Normal    Started                      pod/calico-node-ccmdq                           Container started
+kube-system   33m         Normal    ScalingReplicaSet            deployment/calico-typha                         Scaled up replica set calico-typha-654449d68 from 2 to 3
+kube-system   33m         Warning   Unhealthy                    pod/calico-typha-654449d68-s6d9m                Readiness probe failed: Get "http://127.0.0.1:9098/readiness": dial tcp 127.0.0.1:9098: connect: connection refused
+kube-system   33m         Normal    Started                      pod/calico-typha-654449d68-s6d9m                Container started
+kube-system   33m         Normal    Pulled                       pod/calico-node-ccmdq                           Container image "quay.io/calico/calico:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   33m         Normal    Created                      pod/calico-typha-654449d68-s6d9m                Container created
+kube-system   33m         Normal    Created                      pod/calico-node-kmdtj                           Container created
+kube-system   33m         Normal    Created                      pod/calico-node-ccmdq                           Container created
+kube-system   33m         Normal    Started                      pod/calico-node-ccmdq                           Container started
+kube-system   33m         Normal    Pulled                       pod/calico-typha-654449d68-s6d9m                Container image "quay.io/calico/calico:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   33m         Normal    Pulled                       pod/calico-node-kmdtj                           Successfully pulled image "quay.io/calico/third-party-cni-plugins:v3.33.1" in 1.004s (1.004s including waiting). Image size: 18598449 bytes.
+kube-system   33m         Normal    Pulled                       pod/calico-node-kmdtj                           Container image "quay.io/calico/calico:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   33m         Normal    Created                      pod/calico-node-kmdtj                           Container created
+kube-system   33m         Normal    Started                      pod/calico-node-kmdtj                           Container started
+kube-system   33m         Warning   NetworkNotReady              pod/konnectivity-agent-gscnc                    network is not ready: container runtime network not ready: NetworkReady=false reason:NetworkPluginNotReady message:Network plugin returns error: cni plugin not initialized
+kube-system   33m         Normal    Started                      pod/calico-node-kmdtj                           Container started
+kube-system   33m         Warning   NetworkNotReady              pod/konnectivity-agent-74jcw                    network is not ready: container runtime network not ready: NetworkReady=false reason:NetworkPluginNotReady message:Network plugin returns error: cni plugin not initialized
+default       33m         Normal    NodeReady                    node/workers-7e2de2ff08a0                       Node workers-7e2de2ff08a0 status is now: NodeReady
+kube-system   33m         Normal    Pulling                      pod/calico-node-ccmdq                           Pulling image "quay.io/calico/node:v3.33.1"
+ngs-bench     33m         Normal    Pulling                      pod/ngs-worker-58b59db5f8-knzdn                 Pulling image "ghcr.io/vbhilare11/ngs-worker:0.3.1"
+kube-system   33m         Normal    Pulling                      pod/calico-node-kmdtj                           Pulling image "quay.io/calico/node:v3.33.1"
+default       33m         Normal    NodeReady                    node/workers-e841824aa150                       Node workers-e841824aa150 status is now: NodeReady
+kube-system   33m         Normal    Pulling                      pod/konnectivity-agent-gscnc                    Pulling image "registry.k8s.io/kas-network-proxy/proxy-agent:v0.36.0"
+ngs-bench     33m         Normal    Pulling                      pod/ngs-worker-58b59db5f8-zrfl9                 Pulling image "ghcr.io/vbhilare11/ngs-worker:0.3.1"
+ngs-bench     33m         Normal    TaintManagerEviction         pod/ngs-worker-58b59db5f8-zrfl9                 Cancelling deletion of Pod ngs-bench/ngs-worker-58b59db5f8-zrfl9
+kube-system   33m         Normal    Pulling                      pod/konnectivity-agent-74jcw                    Pulling image "registry.k8s.io/kas-network-proxy/proxy-agent:v0.36.0"
+kube-system   33m         Normal    Pulling                      pod/calico-node-vg989                           Pulling image "quay.io/calico/third-party-cni-plugins:v3.33.1"
+kube-system   33m         Normal    Started                      pod/calico-node-kmdtj                           Container started
+kube-system   33m         Normal    Pulled                       pod/calico-node-kmdtj                           Successfully pulled image "quay.io/calico/node:v3.33.1" in 6.829s (6.829s including waiting). Image size: 144051388 bytes.
+kube-system   33m         Normal    Created                      pod/calico-node-kmdtj                           Container created
+kube-system   33m         Normal    Pulled                       pod/calico-node-vg989                           Successfully pulled image "quay.io/calico/third-party-cni-plugins:v3.33.1" in 1.118s (1.118s including waiting). Image size: 18598449 bytes.
+kube-system   33m         Normal    Started                      pod/calico-node-ccmdq                           Container started
+kube-system   33m         Normal    Created                      pod/calico-node-ccmdq                           Container created
+kube-system   33m         Normal    Pulled                       pod/calico-node-ccmdq                           Successfully pulled image "quay.io/calico/node:v3.33.1" in 7.57s (7.57s including waiting). Image size: 144051388 bytes.
+kube-system   33m         Normal    Created                      pod/calico-node-vg989                           Container created
+kube-system   33m         Normal    Started                      pod/calico-node-vg989                           Container started
+kube-system   33m         Normal    Pulled                       pod/calico-node-vg989                           Container image "quay.io/calico/calico:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   33m         Normal    Created                      pod/calico-node-vg989                           Container created
+kube-system   33m         Normal    Started                      pod/calico-node-kmdtj                           Container started
+kube-system   33m         Normal    Created                      pod/calico-node-kmdtj                           Container created
+kube-system   33m         Normal    Pulled                       pod/calico-node-kmdtj                           Container image "quay.io/calico/node:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   33m         Normal    Created                      pod/calico-node-ccmdq                           Container created
+kube-system   33m         Normal    Pulled                       pod/calico-node-ccmdq                           Container image "quay.io/calico/node:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   33m         Normal    Started                      pod/calico-node-vg989                           Container started
+kube-system   33m         Normal    Started                      pod/calico-node-ccmdq                           Container started
+kube-system   33m         Normal    Started                      pod/calico-node-kmdtj                           Container started
+kube-system   33m         Normal    Created                      pod/calico-node-ccmdq                           Container created
+kube-system   33m         Normal    Pulled                       pod/calico-node-ccmdq                           Container image "quay.io/calico/node:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   33m         Normal    Created                      pod/calico-node-kmdtj                           Container created
+kube-system   33m         Normal    Pulled                       pod/calico-node-kmdtj                           Container image "quay.io/calico/node:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   33m         Warning   NetworkNotReady              pod/konnectivity-agent-rrs67                    network is not ready: container runtime network not ready: NetworkReady=false reason:NetworkPluginNotReady message:Network plugin returns error: cni plugin not initialized
+kube-system   33m         Normal    Started                      pod/calico-node-ccmdq                           Container started
+kube-system   33m         Normal    Pulling                      pod/calico-node-vg989                           Pulling image "quay.io/calico/node:v3.33.1"
+default       33m         Normal    NodeReady                    node/workers-5ceb68772872                       Node workers-5ceb68772872 status is now: NodeReady
+ngs-bench     33m         Normal    Pulling                      pod/ngs-worker-58b59db5f8-r28xr                 Pulling image "ghcr.io/vbhilare11/ngs-worker:0.3.1"
+ngs-bench     33m         Normal    Started                      pod/ngs-worker-58b59db5f8-zrfl9                 Container started
+ngs-bench     33m         Normal    Created                      pod/ngs-worker-58b59db5f8-zrfl9                 Container created
+ngs-bench     33m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-zrfl9                 Successfully pulled image "ghcr.io/vbhilare11/ngs-worker:0.3.1" in 6.686s (12.999s including waiting). Image size: 155805264 bytes.
+kube-system   33m         Normal    Pulling                      pod/konnectivity-agent-rrs67                    Pulling image "registry.k8s.io/kas-network-proxy/proxy-agent:v0.36.0"
+kube-system   33m         Normal    Created                      pod/konnectivity-agent-74jcw                    Container created
+ngs-bench     33m         Normal    Created                      pod/ngs-worker-58b59db5f8-knzdn                 Container created
+kube-system   33m         Normal    Started                      pod/konnectivity-agent-74jcw                    Container started
+ngs-bench     33m         Normal    Started                      pod/ngs-worker-58b59db5f8-knzdn                 Container started
+ngs-bench     33m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-knzdn                 Successfully pulled image "ghcr.io/vbhilare11/ngs-worker:0.3.1" in 9.367s (16.351s including waiting). Image size: 155805264 bytes.
+kube-system   33m         Normal    Pulled                       pod/konnectivity-agent-74jcw                    Successfully pulled image "registry.k8s.io/kas-network-proxy/proxy-agent:v0.36.0" in 1.58s (13.65s including waiting). Image size: 29608366 bytes.
+kube-system   33m         Normal    Started                      pod/konnectivity-agent-gscnc                    Container started
+kube-system   33m         Normal    Pulled                       pod/konnectivity-agent-gscnc                    Successfully pulled image "registry.k8s.io/kas-network-proxy/proxy-agent:v0.36.0" in 1.74s (16.908s including waiting). Image size: 29608366 bytes.
+kube-system   33m         Normal    Created                      pod/konnectivity-agent-gscnc                    Container created
+kube-system   33m         Normal    Created                      pod/calico-node-vg989                           Container created
+kube-system   33m         Normal    Pulled                       pod/calico-node-vg989                           Successfully pulled image "quay.io/calico/node:v3.33.1" in 7.962s (7.962s including waiting). Image size: 144051388 bytes.
+kube-system   33m         Normal    Started                      pod/calico-node-vg989                           Container started
+kube-system   33m         Normal    Pulled                       pod/calico-node-vg989                           Container image "quay.io/calico/node:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   33m         Normal    Created                      pod/calico-node-vg989                           Container created
+kube-system   33m         Normal    Started                      pod/calico-node-vg989                           Container started
+kube-system   33m         Normal    Started                      pod/calico-node-vg989                           Container started
+kube-system   33m         Normal    Pulled                       pod/calico-node-vg989                           Container image "quay.io/calico/node:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   33m         Normal    Created                      pod/calico-node-vg989                           Container created
+ngs-bench     32m         Normal    Created                      pod/ngs-worker-58b59db5f8-r28xr                 Container created
+ngs-bench     32m         Normal    Started                      pod/ngs-worker-58b59db5f8-r28xr                 Container started
+ngs-bench     32m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-r28xr                 Successfully pulled image "ghcr.io/vbhilare11/ngs-worker:0.3.1" in 9.693s (16.866s including waiting). Image size: 155805264 bytes.
+kube-system   32m         Normal    Created                      pod/konnectivity-agent-rrs67                    Container created
+kube-system   32m         Normal    Pulled                       pod/konnectivity-agent-rrs67                    Successfully pulled image "registry.k8s.io/kas-network-proxy/proxy-agent:v0.36.0" in 3.287s (18.639s including waiting). Image size: 29608366 bytes.
+kube-system   32m         Normal    Started                      pod/konnectivity-agent-rrs67                    Container started
+ngs-bench     26m         Normal    Killing                      pod/ngs-worker-58b59db5f8-v6dv6                 Stopping container worker
+ngs-bench     26m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8                Deleted pod: ngs-worker-58b59db5f8-v6dv6
+ngs-bench     26m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8                Deleted pod: ngs-worker-58b59db5f8-knzdn
+ngs-bench     26m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8                Deleted pod: ngs-worker-58b59db5f8-r28xr
+ngs-bench     26m         Normal    Killing                      pod/ngs-worker-58b59db5f8-zrfl9                 Stopping container worker
+ngs-bench     26m         Normal    Killing                      pod/ngs-worker-58b59db5f8-r28xr                 Stopping container worker
+ngs-bench     26m         Normal    Killing                      pod/ngs-worker-58b59db5f8-knzdn                 Stopping container worker
+ngs-bench     26m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8                Deleted pod: ngs-worker-58b59db5f8-zrfl9
+ngs-bench     21m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8                Created pod: ngs-worker-58b59db5f8-klwdq
+ngs-bench     21m         Normal    Started                      pod/ngs-worker-58b59db5f8-klwdq                 Container started
+ngs-bench     21m         Normal    Created                      pod/ngs-worker-58b59db5f8-klwdq                 Container created
+ngs-bench     21m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-klwdq                 Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench     21m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8                Created pod: ngs-worker-58b59db5f8-n9xf6
+ngs-bench     21m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8                Created pod: ngs-worker-58b59db5f8-xcvkn
+ngs-bench     21m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8                Created pod: ngs-worker-58b59db5f8-l4v6n
+ngs-bench     21m         Normal    Created                      pod/ngs-worker-58b59db5f8-l4v6n                 Container created
+ngs-bench     21m         Normal    Started                      pod/ngs-worker-58b59db5f8-n9xf6                 Container started
+ngs-bench     21m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-l4v6n                 Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench     21m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-n9xf6                 Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench     21m         Normal    Created                      pod/ngs-worker-58b59db5f8-n9xf6                 Container created
+ngs-bench     21m         Normal    Started                      pod/ngs-worker-58b59db5f8-xcvkn                 Container started
+ngs-bench     21m         Normal    Started                      pod/ngs-worker-58b59db5f8-l4v6n                 Container started
+ngs-bench     21m         Normal    Created                      pod/ngs-worker-58b59db5f8-xcvkn                 Container created
+ngs-bench     21m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-xcvkn                 Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+monitoring    16m         Warning   Unhealthy                    pod/monitoring-prometheus-node-exporter-h8h22   Liveness probe failed: Get "http://10.1.96.5:9100/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+ngs-bench     13m         Normal    Killing                      pod/ngs-worker-58b59db5f8-xcvkn                 Stopping container worker
+ngs-bench     13m         Normal    Killing                      pod/ngs-worker-58b59db5f8-n9xf6                 Stopping container worker
+ngs-bench     13m         Normal    ScalingReplicaSet            deployment/ngs-worker                           Scaled down replica set ngs-worker-58b59db5f8 from 4 to 0
+ngs-bench     13m         Normal    Killing                      pod/ngs-worker-58b59db5f8-klwdq                 Stopping container worker
+ngs-bench     13m         Normal    Killing                      pod/ngs-worker-58b59db5f8-l4v6n                 Stopping container worker
+ngs-bench     13m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8                Deleted pod: ngs-worker-58b59db5f8-xcvkn
+ngs-bench     13m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8                Deleted pod: ngs-worker-58b59db5f8-klwdq
+ngs-bench     13m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8                Deleted pod: ngs-worker-58b59db5f8-n9xf6
+ngs-bench     13m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8                Deleted pod: ngs-worker-58b59db5f8-l4v6n
+ngs-bench     6m52s       Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8                Created pod: ngs-worker-58b59db5f8-p85q8
+ngs-bench     6m52s       Normal    ScalingReplicaSet            deployment/ngs-worker                           Scaled up replica set ngs-worker-58b59db5f8 from 0 to 1
+ngs-bench     6m51s       Normal    Started                      pod/ngs-worker-58b59db5f8-p85q8                 Container started
+ngs-bench     6m51s       Normal    Pulled                       pod/ngs-worker-58b59db5f8-p85q8                 Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench     6m51s       Normal    Created                      pod/ngs-worker-58b59db5f8-p85q8                 Container created
+ngs-bench     6m43s       Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-ngs-worker     New size: 4; reason: external metric s0-redis-ngs-jobs(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ngs-worker,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+ngs-bench     6m43s       Normal    ScalingReplicaSet            deployment/ngs-worker                           Scaled up replica set ngs-worker-58b59db5f8 from 1 to 4
+ngs-bench     6m43s       Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8                Created pod: ngs-worker-58b59db5f8-bbnsx
+ngs-bench     6m43s       Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8                Created pod: ngs-worker-58b59db5f8-rbzvm
+ngs-bench     6m43s       Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8                Created pod: ngs-worker-58b59db5f8-b9l69
+ngs-bench     6m42s       Normal    Pulled                       pod/ngs-worker-58b59db5f8-bbnsx                 Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench     6m42s       Normal    Pulled                       pod/ngs-worker-58b59db5f8-b9l69                 Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench     6m42s       Normal    Started                      pod/ngs-worker-58b59db5f8-b9l69                 Container started
+ngs-bench     6m42s       Normal    Created                      pod/ngs-worker-58b59db5f8-bbnsx                 Container created
+ngs-bench     6m42s       Normal    Created                      pod/ngs-worker-58b59db5f8-b9l69                 Container created
+ngs-bench     6m42s       Normal    Pulled                       pod/ngs-worker-58b59db5f8-rbzvm                 Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench     6m42s       Normal    Started                      pod/ngs-worker-58b59db5f8-bbnsx                 Container started
+ngs-bench     6m42s       Normal    Created                      pod/ngs-worker-58b59db5f8-rbzvm                 Container created
+ngs-bench     6m42s       Normal    Started                      pod/ngs-worker-58b59db5f8-rbzvm                 Container started

@@ -1,0 +1,6 @@
+{"experiment":"E3-vke-g240-sd300","mode":"keda-inflight","jobs":48,"bursts":3,"gap_s":240,"replicate":1,
+ "cooldown_s":60,"min_replicas":0,"max_replicas":4,"startup_delay_s":0,
+ "scaledown_stabilization_s":300,
+ "cluster":"vke","nodes_at_start":5,
+ "image":"ghcr.io/vbhilare11/ngs-worker:0.3.1","git_sha":"48f5ccc738b3c6e0959ddf270d411a8f1f7a7d27","start_ts":1798521966.137979127,"end_ts":1798523170.939393124,
+ "makespan_s":1204.8,"completed":48,"errors":0}

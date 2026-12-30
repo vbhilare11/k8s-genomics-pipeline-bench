@@ -1,0 +1,2 @@
+LAST SEEN   TYPE      REASON                    OBJECT                                   MESSAGE
+1s          Warning   FailedGetResourceMetric   horizontalpodautoscaler/ngs-worker-cpu   failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server could not find the requested resource (get pods.metrics.k8s.io)

@@ -1,0 +1,157 @@
+LAST SEEN   TYPE      REASON                       OBJECT                                        MESSAGE
+52m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-d5ssg               0/4 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu. no new claims to deallocate, preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling, 3 No preemption victims found for incoming pod.
+21m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-gjnrz               0/5 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s), 3 Insufficient cpu. no new claims to deallocate, preemption: 0/5 nodes are available: 2 Preemption is not helpful for scheduling, 3 No preemption victims found for incoming pod.
+9m55s       Normal    KEDAScaleTargetActivated     scaledobject/ngs-worker                       Scaled apps/v1.Deployment ngs-bench/ngs-worker from 0 to 1, triggered by s0-redis-ngs-jobs
+15m         Normal    KEDAScaleTargetDeactivated   scaledobject/ngs-worker                       Deactivated apps/v1.Deployment ngs-bench/ngs-worker from 1 to 0
+56m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-8b9b5               0/2 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+9m48s       Normal    Scheduled                    pod/ngs-worker-58b59db5f8-vhs5t               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-vhs5t to workers-eabeefc7bd8d
+53m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-8b9b5               0/3 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+53m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-8b9b5               0/3 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+53m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-8b9b5               0/4 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 2 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 1 No preemption victims found for incoming pod, 3 Preemption is not helpful for scheduling.
+52m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-8b9b5               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-8b9b5 to workers-96ed3e6113dc
+39m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-wjr9h               0/4 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu. no new claims to deallocate, preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling, 3 No preemption victims found for incoming pod.
+9m48s       Normal    Scheduled                    pod/ngs-worker-58b59db5f8-s58dc               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-s58dc to workers-7b7a34fd9d60
+53m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-d5ssg               0/3 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+38m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-wjr9h               0/4 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu. no new claims to deallocate, preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling, 3 No preemption victims found for incoming pod.
+38m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-wjr9h               0/5 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s), 3 Insufficient cpu. no new claims to deallocate, preemption: 0/5 nodes are available: 2 Preemption is not helpful for scheduling, 3 No preemption victims found for incoming pod.
+37m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-wjr9h               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-wjr9h to workers-9a046e0ebed2
+56m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-9mx54               0/2 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+24m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-wpmlf               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-wpmlf to workers-7e2de2ff08a0
+53m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-9mx54               0/3 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+53m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-9mx54               0/3 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+52m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-9mx54               0/4 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 2 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 1 No preemption victims found for incoming pod, 3 Preemption is not helpful for scheduling.
+52m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-9mx54               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-9mx54 to workers-7b7a34fd9d60
+39m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-q2zlx               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-q2zlx to workers-96ed3e6113dc
+9m48s       Normal    Scheduled                    pod/ngs-worker-58b59db5f8-wvklr               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-wvklr to workers-7e2de2ff08a0
+24m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-pfcd7               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-pfcd7 to workers-96ed3e6113dc
+21m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-gjnrz               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-gjnrz to workers-eabeefc7bd8d
+45s         Normal    KEDAScaleTargetDeactivated   scaledobject/ngs-worker                       Deactivated apps/v1.Deployment ngs-bench/ngs-worker from 1 to 0
+21m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-gjnrz               0/4 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu. no new claims to deallocate, preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling, 3 No preemption victims found for incoming pod.
+24m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-9pcpc               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-9pcpc to workers-7b7a34fd9d60
+24m         Normal    KEDAScaleTargetActivated     scaledobject/ngs-worker                       Scaled apps/v1.Deployment ngs-bench/ngs-worker from 0 to 1, triggered by s0-redis-ngs-jobs
+31m         Normal    KEDAScaleTargetDeactivated   scaledobject/ngs-worker                       Deactivated apps/v1.Deployment ngs-bench/ngs-worker from 1 to 0
+39m         Normal    KEDAScaleTargetActivated     scaledobject/ngs-worker                       Scaled apps/v1.Deployment ngs-bench/ngs-worker from 0 to 1, triggered by s0-redis-ngs-jobs
+40m         Normal    KEDAScalersStarted           scaledobject/ngs-worker                       Scaler redis is built
+56m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-d5ssg               0/2 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+39m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-t4wx7               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-t4wx7 to workers-7e2de2ff08a0
+53m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-d5ssg               0/3 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+24m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-gjnrz               0/5 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) were unschedulable, 3 Insufficient cpu. no new claims to deallocate, preemption: 0/5 nodes are available: 2 Preemption is not helpful for scheduling, 3 No preemption victims found for incoming pod.
+52m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-d5ssg               0/4 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector, 2 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 1 No preemption victims found for incoming pod, 3 Preemption is not helpful for scheduling.
+23m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-gjnrz               0/5 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) were unschedulable, 3 Insufficient cpu. no new claims to deallocate, preemption: 0/5 nodes are available: 2 Preemption is not helpful for scheduling, 3 No preemption victims found for incoming pod.
+42m         Warning   FailedScheduling             pod/ngs-worker-58b59db5f8-d5ssg               0/4 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 3 Insufficient cpu. no new claims to deallocate, preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling, 3 No preemption victims found for incoming pod.
+39m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-f2brv               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-f2brv to workers-7b7a34fd9d60
+9m55s       Normal    Scheduled                    pod/ngs-worker-58b59db5f8-dv799               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-dv799 to workers-96ed3e6113dc
+40m         Normal    KEDAScaleTargetDeactivated   scaledobject/ngs-worker                       Deactivated apps/v1.Deployment ngs-bench/ngs-worker from 4 to 0
+40m         Normal    ScaledObjectReady            scaledobject/ngs-worker                       ScaledObject is ready for scaling
+40m         Normal    KEDAScalersStarted           scaledobject/ngs-worker                       Started scalers watch
+40m         Normal    KEDAScalersStarted           scaledobject/ngs-worker                       Scaler redis is built
+57m         Warning   FailedGetResourceMetric      horizontalpodautoscaler/ngs-worker-cpu        failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server could not find the requested resource (get pods.metrics.k8s.io)
+56m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-d5ssg
+56m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-8b9b5
+56m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-9mx54
+56m         Normal    TriggeredScaleUp             pod/ngs-worker-58b59db5f8-8b9b5               pod triggered scale-up: [{8d2051c9-4d7b-45f8-905e-7bdf2b99e07f 1->4 (max: 4)}]
+56m         Normal    TriggeredScaleUp             pod/ngs-worker-58b59db5f8-9mx54               pod triggered scale-up: [{8d2051c9-4d7b-45f8-905e-7bdf2b99e07f 1->4 (max: 4)}]
+56m         Normal    TriggeredScaleUp             pod/ngs-worker-58b59db5f8-d5ssg               pod triggered scale-up: [{8d2051c9-4d7b-45f8-905e-7bdf2b99e07f 1->4 (max: 4)}]
+52m         Normal    Pulling                      pod/ngs-worker-58b59db5f8-8b9b5               Pulling image "ghcr.io/vbhilare11/ngs-worker:0.3.1"
+52m         Normal    TaintManagerEviction         pod/ngs-worker-58b59db5f8-8b9b5               Cancelling deletion of Pod ngs-bench/ngs-worker-58b59db5f8-8b9b5
+52m         Normal    TaintManagerEviction         pod/ngs-worker-58b59db5f8-9mx54               Cancelling deletion of Pod ngs-bench/ngs-worker-58b59db5f8-9mx54
+52m         Normal    Pulling                      pod/ngs-worker-58b59db5f8-9mx54               Pulling image "ghcr.io/vbhilare11/ngs-worker:0.3.1"
+52m         Normal    Created                      pod/ngs-worker-58b59db5f8-8b9b5               Container created
+52m         Normal    Started                      pod/ngs-worker-58b59db5f8-8b9b5               Container started
+52m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-8b9b5               Successfully pulled image "ghcr.io/vbhilare11/ngs-worker:0.3.1" in 7.831s (15.038s including waiting). Image size: 155805264 bytes.
+52m         Normal    Started                      pod/ngs-worker-58b59db5f8-9mx54               Container started
+52m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-9mx54               Successfully pulled image "ghcr.io/vbhilare11/ngs-worker:0.3.1" in 6.573s (20.814s including waiting). Image size: 155805264 bytes.
+52m         Normal    Created                      pod/ngs-worker-58b59db5f8-9mx54               Container created
+41m         Normal    TriggeredScaleUp             pod/ngs-worker-58b59db5f8-d5ssg               pod triggered scale-up: [{8d2051c9-4d7b-45f8-905e-7bdf2b99e07f 3->4 (max: 4)}]
+40m         Normal    Killing                      pod/ngs-worker-58b59db5f8-9mx54               Stopping container worker
+40m         Normal    Killing                      pod/ngs-worker-58b59db5f8-zjwv6               Stopping container worker
+40m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-8b9b5
+40m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-9mx54
+40m         Normal    ScalingReplicaSet            deployment/ngs-worker                         Scaled down replica set ngs-worker-58b59db5f8 from 4 to 0
+40m         Normal    Killing                      pod/ngs-worker-58b59db5f8-8b9b5               Stopping container worker
+40m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-zjwv6
+40m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-d5ssg
+39m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-f2brv
+39m         Normal    Started                      pod/ngs-worker-58b59db5f8-f2brv               Container started
+39m         Normal    Created                      pod/ngs-worker-58b59db5f8-f2brv               Container created
+39m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-f2brv               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+39m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-q2zlx
+39m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-t4wx7
+39m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-wjr9h
+39m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-q2zlx               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+39m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-t4wx7               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+39m         Normal    Created                      pod/ngs-worker-58b59db5f8-t4wx7               Container created
+39m         Normal    Started                      pod/ngs-worker-58b59db5f8-t4wx7               Container started
+39m         Normal    Created                      pod/ngs-worker-58b59db5f8-q2zlx               Container created
+39m         Normal    Started                      pod/ngs-worker-58b59db5f8-q2zlx               Container started
+37m         Normal    Pulling                      pod/ngs-worker-58b59db5f8-wjr9h               Pulling image "ghcr.io/vbhilare11/ngs-worker:0.3.1"
+37m         Normal    TaintManagerEviction         pod/ngs-worker-58b59db5f8-wjr9h               Cancelling deletion of Pod ngs-bench/ngs-worker-58b59db5f8-wjr9h
+37m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-wjr9h               Successfully pulled image "ghcr.io/vbhilare11/ngs-worker:0.3.1" in 14.745s (26.638s including waiting). Image size: 155805264 bytes.
+37m         Normal    Started                      pod/ngs-worker-58b59db5f8-wjr9h               Container started
+37m         Normal    Created                      pod/ngs-worker-58b59db5f8-wjr9h               Container created
+36m         Normal    Killing                      pod/ngs-worker-58b59db5f8-wjr9h               Stopping container worker
+36m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-wjr9h
+34m         Normal    Killing                      pod/ngs-worker-58b59db5f8-f2brv               Stopping container worker
+34m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-f2brv
+33m         Normal    Killing                      pod/ngs-worker-58b59db5f8-q2zlx               Stopping container worker
+33m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-q2zlx
+31m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-t4wx7
+31m         Normal    Killing                      pod/ngs-worker-58b59db5f8-t4wx7               Stopping container worker
+24m         Normal    Started                      pod/ngs-worker-58b59db5f8-pfcd7               Container started
+24m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-pfcd7
+24m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-pfcd7               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+24m         Normal    Created                      pod/ngs-worker-58b59db5f8-pfcd7               Container created
+24m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-gjnrz
+24m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-wpmlf
+24m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-9pcpc
+24m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-9pcpc               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+24m         Normal    Started                      pod/ngs-worker-58b59db5f8-9pcpc               Container started
+24m         Normal    Created                      pod/ngs-worker-58b59db5f8-9pcpc               Container created
+24m         Normal    Started                      pod/ngs-worker-58b59db5f8-wpmlf               Container started
+24m         Normal    Created                      pod/ngs-worker-58b59db5f8-wpmlf               Container created
+24m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-wpmlf               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+24m         Normal    TriggeredScaleUp             pod/ngs-worker-58b59db5f8-gjnrz               pod triggered scale-up: [{8d2051c9-4d7b-45f8-905e-7bdf2b99e07f 3->4 (max: 4)}]
+21m         Normal    Pulling                      pod/ngs-worker-58b59db5f8-gjnrz               Pulling image "ghcr.io/vbhilare11/ngs-worker:0.3.1"
+20m         Normal    TaintManagerEviction         pod/ngs-worker-58b59db5f8-gjnrz               Cancelling deletion of Pod ngs-bench/ngs-worker-58b59db5f8-gjnrz
+20m         Normal    Created                      pod/ngs-worker-58b59db5f8-gjnrz               Container created
+20m         Normal    Started                      pod/ngs-worker-58b59db5f8-gjnrz               Container started
+20m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-gjnrz               Successfully pulled image "ghcr.io/vbhilare11/ngs-worker:0.3.1" in 7.021s (13.459s including waiting). Image size: 155805264 bytes.
+20m         Normal    Killing                      pod/ngs-worker-58b59db5f8-gjnrz               Stopping container worker
+20m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-gjnrz
+19m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-pfcd7
+19m         Normal    Killing                      pod/ngs-worker-58b59db5f8-pfcd7               Stopping container worker
+18m         Normal    Killing                      pod/ngs-worker-58b59db5f8-wpmlf               Stopping container worker
+18m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-wpmlf
+15m         Normal    Killing                      pod/ngs-worker-58b59db5f8-9pcpc               Stopping container worker
+15m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-9pcpc
+9m55s       Normal    ScalingReplicaSet            deployment/ngs-worker                         Scaled up replica set ngs-worker-58b59db5f8 from 0 to 1
+9m55s       Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-dv799
+9m54s       Normal    Started                      pod/ngs-worker-58b59db5f8-dv799               Container started
+9m54s       Normal    Created                      pod/ngs-worker-58b59db5f8-dv799               Container created
+9m54s       Normal    Pulled                       pod/ngs-worker-58b59db5f8-dv799               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+9m49s       Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-vhs5t
+9m49s       Normal    ScalingReplicaSet            deployment/ngs-worker                         Scaled up replica set ngs-worker-58b59db5f8 from 1 to 4
+9m49s       Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-ngs-worker   New size: 4; reason: external metric s0-redis-ngs-jobs(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ngs-worker,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+9m49s       Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-s58dc
+9m48s       Normal    Pulled                       pod/ngs-worker-58b59db5f8-vhs5t               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+9m48s       Normal    Started                      pod/ngs-worker-58b59db5f8-vhs5t               Container started
+9m48s       Normal    Created                      pod/ngs-worker-58b59db5f8-wvklr               Container created
+9m48s       Normal    Started                      pod/ngs-worker-58b59db5f8-s58dc               Container started
+9m48s       Normal    Pulled                       pod/ngs-worker-58b59db5f8-wvklr               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+9m48s       Normal    Created                      pod/ngs-worker-58b59db5f8-s58dc               Container created
+9m48s       Normal    Pulled                       pod/ngs-worker-58b59db5f8-s58dc               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+9m48s       Normal    Created                      pod/ngs-worker-58b59db5f8-vhs5t               Container created
+9m48s       Normal    Started                      pod/ngs-worker-58b59db5f8-wvklr               Container started
+6m34s       Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-dv799
+6m34s       Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-ngs-worker   New size: 3; reason: All metrics below target
+6m34s       Normal    ScalingReplicaSet            deployment/ngs-worker                         Scaled down replica set ngs-worker-58b59db5f8 from 4 to 3
+6m34s       Normal    Killing                      pod/ngs-worker-58b59db5f8-dv799               Stopping container worker
+6m4s        Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-ngs-worker   New size: 2; reason: All metrics below target
+6m4s        Normal    Killing                      pod/ngs-worker-58b59db5f8-vhs5t               Stopping container worker
+6m4s        Normal    ScalingReplicaSet            deployment/ngs-worker                         Scaled down replica set ngs-worker-58b59db5f8 from 3 to 2
+4m33s       Normal    ScalingReplicaSet            deployment/ngs-worker                         Scaled down replica set ngs-worker-58b59db5f8 from 2 to 1
+4m33s       Normal    Killing                      pod/ngs-worker-58b59db5f8-s58dc               Stopping container worker
+4m33s       Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-ngs-worker   New size: 1; reason: All metrics below target
+45s         Normal    Killing                      pod/ngs-worker-58b59db5f8-wvklr               Stopping container worker
+45s         Normal    ScalingReplicaSet            deployment/ngs-worker                         Scaled down replica set ngs-worker-58b59db5f8 from 1 to 0
+45s         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-wvklr

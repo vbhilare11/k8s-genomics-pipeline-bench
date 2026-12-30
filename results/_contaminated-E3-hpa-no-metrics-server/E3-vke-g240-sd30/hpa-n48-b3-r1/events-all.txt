@@ -1,0 +1,68 @@
+NAMESPACE     LAST SEEN   TYPE      REASON                    OBJECT                                          MESSAGE
+kube-system   55m         Normal    Scheduled                 pod/calico-node-f8glj                           Successfully assigned kube-system/calico-node-f8glj to workers-96ed3e6113dc
+kube-system   55m         Normal    Scheduled                 pod/csi-vultr-node-2fqbk                        Successfully assigned kube-system/csi-vultr-node-2fqbk to workers-96ed3e6113dc
+monitoring    55m         Normal    Scheduled                 pod/monitoring-prometheus-node-exporter-vdcbn   Successfully assigned monitoring/monitoring-prometheus-node-exporter-vdcbn to workers-96ed3e6113dc
+kube-system   55m         Normal    Scheduled                 pod/calico-typha-654449d68-vflrc                Successfully assigned kube-system/calico-typha-654449d68-vflrc to workers-7b7a34fd9d60
+kube-system   55m         Normal    ScaleDown                 configmap/cluster-autoscaler-status             Scale-down: removing node workers-96ed3e6113dc, utilization: {0.3333333333333333 0.08248412673342388 0 0 cpu 0.3333333333333333}, pods to reschedule: calico-typha-654449d68-sj7s8
+default       55m         Normal    ScaleDown                 node/workers-96ed3e6113dc                       marked the node as toBeDeleted/unschedulable
+default       55m         Normal    NodeNotSchedulable        node/workers-96ed3e6113dc                       Node workers-96ed3e6113dc status is now: NodeNotSchedulable
+kube-system   55m         Normal    ScaleDown                 pod/konnectivity-agent-dxmmj                    deleting pod for node scale down
+kube-system   55m         Normal    Killing                   pod/csi-vultr-node-swsgn                        Stopping container driver-registrar
+kube-system   55m         Normal    Killing                   pod/csi-vultr-node-swsgn                        Stopping container csi-vultr-plugin
+monitoring    55m         Normal    ScaleDown                 pod/monitoring-prometheus-node-exporter-gdt6t   deleting pod for node scale down
+kube-system   55m         Normal    Killing                   pod/calico-node-7w9jr                           Stopping container calico-node
+kube-system   55m         Normal    Killing                   pod/calico-typha-654449d68-sj7s8                Stopping container calico-typha
+kube-system   55m         Normal    ScaleDown                 pod/calico-typha-654449d68-sj7s8                deleting pod for node scale down
+kube-system   55m         Normal    Killing                   pod/konnectivity-agent-dxmmj                    Stopping container konnectivity-agent
+kube-system   55m         Normal    ScaleDown                 pod/kube-proxy-qchp7                            deleting pod for node scale down
+kube-system   55m         Normal    ScaleDown                 pod/calico-node-7w9jr                           deleting pod for node scale down
+kube-system   55m         Normal    Killing                   pod/kube-proxy-qchp7                            Stopping container kube-proxy
+kube-system   55m         Normal    ScaleDown                 pod/csi-vultr-node-swsgn                        deleting pod for node scale down
+monitoring    55m         Normal    Killing                   pod/monitoring-prometheus-node-exporter-gdt6t   Stopping container node-exporter
+kube-system   55m         Normal    SuccessfulCreate          replicaset/calico-typha-654449d68               Created pod: calico-typha-654449d68-vflrc
+kube-system   55m         Normal    SuccessfulCreate          daemonset/calico-node                           Created pod: calico-node-f8glj
+monitoring    55m         Normal    SuccessfulCreate          daemonset/monitoring-prometheus-node-exporter   Created pod: monitoring-prometheus-node-exporter-vdcbn
+kube-system   55m         Normal    SuccessfulCreate          daemonset/csi-vultr-node                        Created pod: csi-vultr-node-2fqbk
+kube-system   55m         Normal    Pulled                    pod/csi-vultr-node-2fqbk                        Container image "registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.7.0" already present on machine and can be accessed by the pod
+kube-system   55m         Warning   FailedPreStopHook         pod/calico-node-7w9jr                           PreStopHook failed
+kube-system   55m         Normal    Created                   pod/csi-vultr-node-2fqbk                        Container created
+kube-system   55m         Normal    Started                   pod/calico-node-f8glj                           Container started
+kube-system   55m         Normal    Pulled                    pod/calico-typha-654449d68-vflrc                Container image "quay.io/calico/calico:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   55m         Normal    Created                   pod/calico-typha-654449d68-vflrc                Container created
+kube-system   55m         Normal    Started                   pod/calico-typha-654449d68-vflrc                Container started
+kube-system   55m         Normal    Created                   pod/calico-node-f8glj                           Container created
+kube-system   55m         Normal    Pulled                    pod/csi-vultr-node-2fqbk                        Successfully pulled image "vultr/vultr-csi:v0.19.1" in 159ms (159ms including waiting). Image size: 30290638 bytes.
+kube-system   55m         Normal    Pulling                   pod/csi-vultr-node-2fqbk                        Pulling image "vultr/vultr-csi:v0.19.1"
+kube-system   55m         Normal    Pulled                    pod/calico-node-f8glj                           Container image "quay.io/calico/calico:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   55m         Normal    Started                   pod/csi-vultr-node-2fqbk                        Container started
+monitoring    55m         Normal    Started                   pod/monitoring-prometheus-node-exporter-vdcbn   Container started
+monitoring    55m         Warning   Unhealthy                 pod/monitoring-prometheus-node-exporter-vdcbn   Readiness probe failed: Get "http://10.1.96.5:9100/": dial tcp 10.1.96.5:9100: connect: connection refused
+monitoring    55m         Normal    Created                   pod/monitoring-prometheus-node-exporter-vdcbn   Container created
+monitoring    55m         Normal    Pulled                    pod/monitoring-prometheus-node-exporter-vdcbn   Container image "quay.io/prometheus/node-exporter:v1.12.1-distroless" already present on machine and can be accessed by the pod
+kube-system   55m         Normal    Created                   pod/csi-vultr-node-2fqbk                        Container created
+kube-system   55m         Normal    Created                   pod/calico-node-f8glj                           Container created
+kube-system   55m         Normal    Started                   pod/csi-vultr-node-2fqbk                        Container started
+kube-system   55m         Normal    Started                   pod/calico-node-f8glj                           Container started
+kube-system   55m         Normal    Pulled                    pod/calico-node-f8glj                           Container image "quay.io/calico/third-party-cni-plugins:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   55m         Normal    Created                   pod/calico-node-f8glj                           Container created
+kube-system   55m         Normal    Pulled                    pod/calico-node-f8glj                           Container image "quay.io/calico/calico:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   55m         Normal    Started                   pod/calico-node-f8glj                           Container started
+kube-system   55m         Normal    Pulled                    pod/calico-node-f8glj                           Container image "quay.io/calico/node:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   55m         Normal    Created                   pod/calico-node-f8glj                           Container created
+kube-system   55m         Normal    Started                   pod/calico-node-f8glj                           Container started
+kube-system   55m         Normal    Pulled                    pod/calico-node-f8glj                           Container image "quay.io/calico/node:v3.33.1" already present on machine and can be accessed by the pod
+kube-system   55m         Normal    ScaleDown                 configmap/cluster-autoscaler-status             Scale-down: node workers-96ed3e6113dc removed with drain
+kube-system   55m         Normal    Started                   pod/calico-node-f8glj                           Container started
+kube-system   55m         Normal    Created                   pod/calico-node-f8glj                           Container created
+kube-system   54m         Warning   NodeNotReady              pod/kube-proxy-qchp7                            Node is not ready
+kube-system   54m         Warning   NodeNotReady              pod/csi-vultr-node-2fqbk                        Node is not ready
+kube-system   54m         Warning   NodeNotReady              pod/konnectivity-agent-dxmmj                    Node is not ready
+monitoring    54m         Warning   NodeNotReady              pod/monitoring-prometheus-node-exporter-vdcbn   Node is not ready
+default       54m         Normal    NodeNotReady              node/workers-96ed3e6113dc                       Node workers-96ed3e6113dc status is now: NodeNotReady
+default       54m         Normal    DeletingNode              node/workers-96ed3e6113dc                       Deleting node workers-96ed3e6113dc because it does not exist in the cloud provider
+default       54m         Normal    RemovingNode              node/workers-96ed3e6113dc                       Node workers-96ed3e6113dc event: Removing Node workers-96ed3e6113dc from Controller
+kube-system   54m         Warning   Unhealthy                 pod/calico-typha-654449d68-vflrc                Readiness probe failed: Get "http://127.0.0.1:9098/readiness": dial tcp 127.0.0.1:9098: connect: connection refused
+kube-system   54m         Normal    Killing                   pod/calico-typha-654449d68-vflrc                Stopping container calico-typha
+kube-system   54m         Normal    SuccessfulDelete          replicaset/calico-typha-654449d68               Deleted pod: calico-typha-654449d68-vflrc
+kube-system   54m         Normal    ScalingReplicaSet         deployment/calico-typha                         Scaled down replica set calico-typha-654449d68 from 2 to 1
+ngs-bench     1s          Warning   FailedGetResourceMetric   horizontalpodautoscaler/ngs-worker-cpu          failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server could not find the requested resource (get pods.metrics.k8s.io)
