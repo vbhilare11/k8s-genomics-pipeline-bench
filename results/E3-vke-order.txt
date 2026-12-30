@@ -40,3 +40,24 @@ keda-inflight 900 48 300
 hpa 900 96 30
 keda 240 48 30
 keda-inflight 240 48 300
+# replicate 1, seed 1, 2026-12-30T02:10:09Z
+keda-inflight 900 48 300
+keda-inflight 240 96 30
+keda 900 96 30
+fixed 900 96 30
+fixed 240 96 30
+keda-inflight 240 48 30
+keda-inflight 900 96 300
+keda-inflight 240 48 300
+keda-inflight 900 96 30
+keda-inflight 240 96 300
+keda-inflight 900 48 30
+hpa 900 48 30
+fixed 900 48 30
+keda 900 48 30
+keda 240 96 30
+hpa 240 48 30
+hpa 240 96 30
+keda 240 48 30
+hpa 900 96 30
+fixed 240 48 30
