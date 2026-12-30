@@ -137,7 +137,9 @@ configure() {
     fixed)
       clear_scalers
       kubectl -n "${NS}" scale deploy ngs-worker --replicas="${FIXED_REPLICAS}" >/dev/null
-      wait_replicas "${FIXED_REPLICAS}" 900
+      # On an autoscaled pool this may need several node provisions, and nodes still being
+      # removed after the previous run count against the pool maximum: allow 30 min.
+      wait_replicas "${FIXED_REPLICAS}" 1800
       ;;
     *) echo "unknown mode ${MODE}" >&2; exit 2 ;;
   esac
@@ -172,6 +174,9 @@ submit_pattern() {  # background: BURSTS bursts of JOBS/BURSTS jobs, GAP seconds
 
 main() {
   log "${EXP} mode=${MODE} jobs=${JOBS} bursts=${BURSTS} gap=${GAP}s rep=${REP} -> ${OUT}"
+  # Flush before configuring: jobs left by a timed-out previous run would keep KEDA
+  # active and the settle-to-zero wait could never succeed (E3 rep 1, keda-n48).
+  rcli DEL ngs:jobs ngs:results >/dev/null
   configure
   rcli DEL ngs:jobs ngs:results >/dev/null
   sleep 30
