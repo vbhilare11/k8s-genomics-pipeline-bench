@@ -1,0 +1,37 @@
+LAST SEEN   TYPE     REASON              OBJECT                                   MESSAGE
+47m         Normal   Scheduled           pod/ngs-worker-58b59db5f8-gpqfs          Successfully assigned ngs-bench/ngs-worker-58b59db5f8-gpqfs to workers-48bb74a454b0
+48m         Normal   Scheduled           pod/ngs-worker-58b59db5f8-q57v4          Successfully assigned ngs-bench/ngs-worker-58b59db5f8-q57v4 to workers-b67271525ce2
+47m         Normal   Scheduled           pod/ngs-worker-58b59db5f8-dzwlv          Successfully assigned ngs-bench/ngs-worker-58b59db5f8-dzwlv to workers-b8a403774a11
+50m         Normal   SuccessfulRescale   horizontalpodautoscaler/ngs-worker-cpu   New size: 2; reason: All metrics below target
+50m         Normal   Killing             pod/ngs-worker-58b59db5f8-dn8w5          Stopping container worker
+50m         Normal   SuccessfulDelete    replicaset/ngs-worker-58b59db5f8         Deleted pod: ngs-worker-58b59db5f8-dn8w5
+50m         Normal   SuccessfulDelete    replicaset/ngs-worker-58b59db5f8         Deleted pod: ngs-worker-58b59db5f8-xn4fg
+50m         Normal   Killing             pod/ngs-worker-58b59db5f8-xn4fg          Stopping container worker
+50m         Normal   SuccessfulDelete    replicaset/ngs-worker-58b59db5f8         Deleted pod: ngs-worker-58b59db5f8-8jhm9
+50m         Normal   Killing             pod/ngs-worker-58b59db5f8-8jhm9          Stopping container worker
+48m         Normal   SuccessfulCreate    replicaset/ngs-worker-58b59db5f8         Created pod: ngs-worker-58b59db5f8-q57v4
+48m         Normal   ScalingReplicaSet   deployment/ngs-worker                    Scaled up replica set ngs-worker-58b59db5f8 from 1 to 2
+48m         Normal   SuccessfulRescale   horizontalpodautoscaler/ngs-worker-cpu   New size: 2; reason: cpu resource utilization (percentage of request) above target
+48m         Normal   Started             pod/ngs-worker-58b59db5f8-q57v4          Container started
+48m         Normal   Pulled              pod/ngs-worker-58b59db5f8-q57v4          Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+48m         Normal   Created             pod/ngs-worker-58b59db5f8-q57v4          Container created
+47m         Normal   ScalingReplicaSet   deployment/ngs-worker                    Scaled up replica set ngs-worker-58b59db5f8 from 2 to 4
+47m         Normal   SuccessfulRescale   horizontalpodautoscaler/ngs-worker-cpu   New size: 4; reason: cpu resource utilization (percentage of request) above target
+47m         Normal   SuccessfulCreate    replicaset/ngs-worker-58b59db5f8         Created pod: ngs-worker-58b59db5f8-gpqfs
+47m         Normal   SuccessfulCreate    replicaset/ngs-worker-58b59db5f8         Created pod: ngs-worker-58b59db5f8-dzwlv
+47m         Normal   Created             pod/ngs-worker-58b59db5f8-dzwlv          Container created
+47m         Normal   Pulled              pod/ngs-worker-58b59db5f8-gpqfs          Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+47m         Normal   Created             pod/ngs-worker-58b59db5f8-gpqfs          Container created
+47m         Normal   Pulled              pod/ngs-worker-58b59db5f8-dzwlv          Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+47m         Normal   Started             pod/ngs-worker-58b59db5f8-dzwlv          Container started
+47m         Normal   Started             pod/ngs-worker-58b59db5f8-gpqfs          Container started
+44s         Normal   SuccessfulDelete    replicaset/ngs-worker-58b59db5f8         Deleted pod: ngs-worker-58b59db5f8-dzwlv
+44s         Normal   Killing             pod/ngs-worker-58b59db5f8-q57v4          Stopping container worker
+44s         Normal   SuccessfulRescale   horizontalpodautoscaler/ngs-worker-cpu   New size: 2; reason: All metrics below target
+44s         Normal   ScalingReplicaSet   deployment/ngs-worker                    Scaled down replica set ngs-worker-58b59db5f8 from 4 to 2
+44s         Normal   SuccessfulDelete    replicaset/ngs-worker-58b59db5f8         Deleted pod: ngs-worker-58b59db5f8-q57v4
+44s         Normal   Killing             pod/ngs-worker-58b59db5f8-dzwlv          Stopping container worker
+14s         Normal   SuccessfulDelete    replicaset/ngs-worker-58b59db5f8         Deleted pod: ngs-worker-58b59db5f8-gpqfs
+14s         Normal   Killing             pod/ngs-worker-58b59db5f8-gpqfs          Stopping container worker
+14s         Normal   SuccessfulRescale   horizontalpodautoscaler/ngs-worker-cpu   New size: 1; reason: All metrics below target
+14s         Normal   ScalingReplicaSet   deployment/ngs-worker                    Scaled down replica set ngs-worker-58b59db5f8 from 2 to 1

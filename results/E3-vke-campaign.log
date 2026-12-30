@@ -64,3 +64,49 @@
 [2026-12-30T02:10:09Z] skip (done): E3-vke-g240-sd300/keda-inflight-n96-b3-r1
 [2026-12-30T02:10:09Z] skip (done): E3-vke-g900-sd30/keda-inflight-n48-b3-r1
 [2026-12-30T02:10:09Z] run: E3-vke-g900-sd30 hpa jobs=48 gap=900 stab=30 rep=1
+[2026-12-30T02:50:15Z] done: E3-vke-g900-sd30/hpa-n48-b3-r1 rc=0 [02:50:15] done: 48/48 jobs, 0 errors, makespan 2357.8s
+[2026-12-30T02:50:45Z] run: E3-vke-g900-sd30 fixed jobs=48 gap=900 stab=30 rep=1
+[2026-12-30T03:29:48Z] done: E3-vke-g900-sd30/fixed-n48-b3-r1 rc=0 [03:29:48] done: 48/48 jobs, 0 errors, makespan 2310.8s
+[2026-12-30T03:30:18Z] skip (done): E3-vke-g900-sd30/keda-n48-b3-r1
+[2026-12-30T03:30:18Z] skip (done): E3-vke-g240-sd30/keda-n96-b3-r1
+[2026-12-30T03:30:18Z] run: E3-vke-g240-sd30 hpa jobs=48 gap=240 stab=30 rep=1
+[2026-12-30T03:56:30Z] done: E3-vke-g240-sd30/hpa-n48-b3-r1 rc=0 [03:56:30] done: 48/48 jobs, 0 errors, makespan 1522.7s
+[2026-12-30T03:57:00Z] run: E3-vke-g240-sd30 hpa jobs=96 gap=240 stab=30 rep=1
+[2026-12-30T04:47:03Z] done: E3-vke-g240-sd30/hpa-n96-b3-r1 rc=0 [04:47:03] done: 96/96 jobs, 0 errors, makespan 2954.2s
+[2026-12-30T04:47:33Z] run: E3-vke-g240-sd30 keda jobs=48 gap=240 stab=30 rep=1
+[2026-12-30T05:14:36Z] done: E3-vke-g240-sd30/keda-n48-b3-r1 rc=0 [05:14:36] done: 48/48 jobs, 0 errors, makespan 1584.3s
+[2026-12-30T05:15:06Z] run: E3-vke-g900-sd30 hpa jobs=96 gap=900 stab=30 rep=1
+[2026-12-30T06:03:53Z] done: E3-vke-g900-sd30/hpa-n96-b3-r1 rc=0 [06:03:53] done: 96/96 jobs, 0 errors, makespan 2858.2s
+[2026-12-30T06:04:23Z] skip (done): E3-vke-g240-sd30/fixed-n48-b3-r1
+[2026-12-30T06:04:23Z] replicate 1 complete
+[2026-12-30T06:04:23Z] skip (done): E3-vke-g240-sd30/keda-n96-b3-r2
+[2026-12-30T06:04:23Z] skip (done): E3-vke-g240-sd300/keda-inflight-n96-b3-r2
+[2026-12-30T06:04:23Z] skip (done): E3-vke-g900-sd30/keda-n96-b3-r2
+[2026-12-30T06:04:23Z] run: E3-vke-g240-sd30 hpa jobs=96 gap=240 stab=30 rep=2
+[2026-12-30T06:54:24Z] done: E3-vke-g240-sd30/hpa-n96-b3-r2 rc=0 [06:54:24] done: 96/96 jobs, 0 errors, makespan 2908.9s
+[2026-12-30T06:54:54Z] skip (done): E3-vke-g900-sd30/fixed-n96-b3-r2
+[2026-12-30T06:54:54Z] run: E3-vke-g900-sd30 keda-inflight jobs=96 gap=900 stab=30 rep=2
+[2026-12-30T07:42:33Z] done: E3-vke-g900-sd30/keda-inflight-n96-b3-r2 rc=0 [07:42:33] done: 96/96 jobs, 0 errors, makespan 2821.5s
+[2026-12-30T07:43:03Z] run: E3-vke-g900-sd30 hpa jobs=48 gap=900 stab=30 rep=2
+[2026-12-30T08:23:16Z] done: E3-vke-g900-sd30/hpa-n48-b3-r2 rc=0 [08:23:16] done: 48/48 jobs, 0 errors, makespan 2359.5s
+[2026-12-30T08:23:46Z] run: E3-vke-g240-sd30 keda-inflight jobs=48 gap=240 stab=30 rep=2
+[2026-12-30T08:48:45Z] done: E3-vke-g240-sd30/keda-inflight-n48-b3-r2 rc=0 [08:48:45] done: 48/48 jobs, 0 errors, makespan 1455.4s
+[2026-12-30T08:49:15Z] run: E3-vke-g240-sd30 hpa jobs=48 gap=240 stab=30 rep=2
+[2026-12-30T09:14:44Z] done: E3-vke-g240-sd30/hpa-n48-b3-r2 rc=0 [09:14:44] done: 48/48 jobs, 0 errors, makespan 1475.7s
+[2026-12-30T09:15:14Z] run: E3-vke-g240-sd30 fixed jobs=96 gap=240 stab=30 rep=2
+[2026-12-30T10:03:30Z] done: E3-vke-g240-sd30/fixed-n96-b3-r2 rc=0 [10:03:30] done: 96/96 jobs, 0 errors, makespan 2863.2s
+[2026-12-30T10:04:00Z] run: E3-vke-g900-sd30 fixed jobs=48 gap=900 stab=30 rep=2
+[2026-12-30T10:43:12Z] done: E3-vke-g900-sd30/fixed-n48-b3-r2 rc=0 [10:43:12] done: 48/48 jobs, 0 errors, makespan 2318.5s
+[2026-12-30T10:43:42Z] run: E3-vke-g240-sd30 fixed jobs=48 gap=240 stab=30 rep=2
+[2026-12-30T11:08:09Z] done: E3-vke-g240-sd30/fixed-n48-b3-r2 rc=0 [11:08:09] done: 48/48 jobs, 0 errors, makespan 1434.3s
+[2026-12-30T11:08:39Z] run: E3-vke-g900-sd30 keda-inflight jobs=48 gap=900 stab=30 rep=2
+[2026-12-30T11:47:39Z] done: E3-vke-g900-sd30/keda-inflight-n48-b3-r2 rc=0 [11:47:39] done: 48/48 jobs, 0 errors, makespan 2302.1s
+[2026-12-30T11:48:09Z] run: E3-vke-g900-sd30 keda jobs=48 gap=900 stab=30 rep=2
+[2026-12-30T12:31:01Z] done: E3-vke-g900-sd30/keda-n48-b3-r2 rc=0 [12:31:01] done: 48/48 jobs, 0 errors, makespan 2532.6s
+[2026-12-30T12:31:31Z] run: E3-vke-g900-sd300 keda-inflight jobs=96 gap=900 stab=300 rep=2
+[2026-12-30T13:20:19Z] done: E3-vke-g900-sd300/keda-inflight-n96-b3-r2 rc=0 [13:20:19] done: 96/96 jobs, 0 errors, makespan 2895.1s
+[2026-12-30T13:20:49Z] run: E3-vke-g240-sd30 keda-inflight jobs=96 gap=240 stab=30 rep=2
+[2026-12-30T14:10:25Z] done: E3-vke-g240-sd30/keda-inflight-n96-b3-r2 rc=0 [14:10:25] done: 96/96 jobs, 0 errors, makespan 2932.1s
+[2026-12-30T14:10:55Z] run: E3-vke-g900-sd300 keda-inflight jobs=48 gap=900 stab=300 rep=2
+[2026-12-30T14:50:20Z] done: E3-vke-g900-sd300/keda-inflight-n48-b3-r2 rc=0 [14:50:20] done: 48/48 jobs, 0 errors, makespan 2326.7s
+[2026-12-30T14:50:50Z] run: E3-vke-g900-sd30 hpa jobs=96 gap=900 stab=30 rep=2

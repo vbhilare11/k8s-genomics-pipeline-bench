@@ -1,0 +1,2 @@
+NAMESPACE    LAST SEEN   TYPE      REASON      OBJECT                                          MESSAGE
+monitoring   8m29s       Warning   Unhealthy   pod/monitoring-prometheus-node-exporter-df57c   Readiness probe failed: Get "http://10.1.96.7:9100/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)

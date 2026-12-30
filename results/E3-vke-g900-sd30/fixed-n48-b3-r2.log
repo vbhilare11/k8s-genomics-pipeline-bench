@@ -1,0 +1,9 @@
+[10:04:00] E3-vke-g900-sd30 mode=fixed jobs=48 bursts=3 gap=900s rep=2 -> /root/k8s-genomics-pipeline-bench/results/E3-vke-g900-sd30/fixed-n48-b3-r2
+[10:04:33] image=ghcr.io/vbhilare11/ngs-worker:0.3.1 cpu_request=1
+[10:04:33] burst 1/3: submitting 16 jobs
+enqueued 16 jobs; queue length: 12
+[10:19:34] burst 2/3: submitting 16 jobs
+enqueued 16 jobs; queue length: 12
+[10:34:34] burst 3/3: submitting 16 jobs
+enqueued 16 jobs; queue length: 12
+[10:43:12] done: 48/48 jobs, 0 errors, makespan 2318.5s
