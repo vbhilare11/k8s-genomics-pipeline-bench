@@ -1,0 +1,31 @@
+NAMESPACE    LAST SEEN   TYPE      REASON              OBJECT                                          MESSAGE
+ngs-bench    47m         Normal    Scheduled           pod/ngs-worker-58b59db5f8-bfthx                 Successfully assigned ngs-bench/ngs-worker-58b59db5f8-bfthx to workers-b8a403774a11
+ngs-bench    48m         Normal    Scheduled           pod/ngs-worker-58b59db5f8-zlnmt                 Successfully assigned ngs-bench/ngs-worker-58b59db5f8-zlnmt to workers-b67271525ce2
+ngs-bench    47m         Normal    Scheduled           pod/ngs-worker-58b59db5f8-9qtkz                 Successfully assigned ngs-bench/ngs-worker-58b59db5f8-9qtkz to workers-48bb74a454b0
+ngs-bench    53m         Normal    ScalingReplicaSet   deployment/ngs-worker                           Scaled down replica set ngs-worker-58b59db5f8 from 4 to 2
+ngs-bench    53m         Normal    Killing             pod/ngs-worker-58b59db5f8-fschw                 Stopping container worker
+ngs-bench    53m         Normal    SuccessfulDelete    replicaset/ngs-worker-58b59db5f8                Deleted pod: ngs-worker-58b59db5f8-fschw
+ngs-bench    53m         Normal    SuccessfulDelete    replicaset/ngs-worker-58b59db5f8                Deleted pod: ngs-worker-58b59db5f8-845gl
+ngs-bench    53m         Normal    Killing             pod/ngs-worker-58b59db5f8-845gl                 Stopping container worker
+ngs-bench    53m         Normal    SuccessfulRescale   horizontalpodautoscaler/ngs-worker-cpu          New size: 2; reason: All metrics below target
+ngs-bench    53m         Normal    SuccessfulRescale   horizontalpodautoscaler/ngs-worker-cpu          New size: 1; reason: All metrics below target
+ngs-bench    53m         Normal    Killing             pod/ngs-worker-58b59db5f8-slmlf                 Stopping container worker
+ngs-bench    53m         Normal    ScalingReplicaSet   deployment/ngs-worker                           Scaled down replica set ngs-worker-58b59db5f8 from 2 to 1
+ngs-bench    53m         Normal    SuccessfulDelete    replicaset/ngs-worker-58b59db5f8                Deleted pod: ngs-worker-58b59db5f8-slmlf
+ngs-bench    48m         Normal    SuccessfulRescale   horizontalpodautoscaler/ngs-worker-cpu          New size: 2; reason: cpu resource utilization (percentage of request) above target
+ngs-bench    48m         Normal    SuccessfulCreate    replicaset/ngs-worker-58b59db5f8                Created pod: ngs-worker-58b59db5f8-zlnmt
+ngs-bench    48m         Normal    ScalingReplicaSet   deployment/ngs-worker                           Scaled up replica set ngs-worker-58b59db5f8 from 1 to 2
+ngs-bench    48m         Normal    Pulled              pod/ngs-worker-58b59db5f8-zlnmt                 Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench    48m         Normal    Created             pod/ngs-worker-58b59db5f8-zlnmt                 Container created
+ngs-bench    48m         Normal    Started             pod/ngs-worker-58b59db5f8-zlnmt                 Container started
+ngs-bench    47m         Normal    SuccessfulCreate    replicaset/ngs-worker-58b59db5f8                Created pod: ngs-worker-58b59db5f8-9qtkz
+ngs-bench    47m         Normal    SuccessfulCreate    replicaset/ngs-worker-58b59db5f8                Created pod: ngs-worker-58b59db5f8-bfthx
+ngs-bench    47m         Normal    SuccessfulRescale   horizontalpodautoscaler/ngs-worker-cpu          New size: 4; reason: cpu resource utilization (percentage of request) above target
+ngs-bench    47m         Normal    Started             pod/ngs-worker-58b59db5f8-9qtkz                 Container started
+ngs-bench    47m         Normal    Created             pod/ngs-worker-58b59db5f8-9qtkz                 Container created
+ngs-bench    47m         Normal    Pulled              pod/ngs-worker-58b59db5f8-9qtkz                 Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench    47m         Normal    ScalingReplicaSet   deployment/ngs-worker                           Scaled up replica set ngs-worker-58b59db5f8 from 2 to 4
+ngs-bench    47m         Normal    Started             pod/ngs-worker-58b59db5f8-bfthx                 Container started
+ngs-bench    47m         Normal    Created             pod/ngs-worker-58b59db5f8-bfthx                 Container created
+ngs-bench    47m         Normal    Pulled              pod/ngs-worker-58b59db5f8-bfthx                 Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+monitoring   7m35s       Warning   Unhealthy           pod/monitoring-prometheus-node-exporter-df57c   Readiness probe failed: Get "http://10.1.96.7:9100/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
