@@ -28,3 +28,4 @@ __pycache__/
 kubeconfig
 k3s.yaml
 workload/.data-ctx/
+results/E3-vke-STOP
