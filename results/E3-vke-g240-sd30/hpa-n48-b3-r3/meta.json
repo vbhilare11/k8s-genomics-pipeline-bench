@@ -1,0 +1,6 @@
+{"experiment":"E3-vke-g240-sd30","mode":"hpa","jobs":48,"bursts":3,"gap_s":240,"replicate":3,
+ "cooldown_s":60,"min_replicas":0,"max_replicas":4,"startup_delay_s":0,
+ "scaledown_stabilization_s":30,
+ "cluster":"vke","nodes_at_start":5,
+ "image":"ghcr.io/vbhilare11/ngs-worker:0.3.1","git_sha":"7914323e7ddaebdfe41e07cda57920d95ce4b466","start_ts":1798651413.915623118,"end_ts":1798652845.262345091,
+ "makespan_s":1431.3,"completed":48,"errors":0}

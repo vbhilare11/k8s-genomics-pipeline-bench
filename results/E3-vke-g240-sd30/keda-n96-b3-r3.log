@@ -1,0 +1,10 @@
+[05:01:06] E3-vke-g240-sd30 mode=keda jobs=96 bursts=3 gap=240s rep=3 -> /root/k8s-genomics-pipeline-bench/results/E3-vke-g240-sd30/keda-n96-b3-r3
+[05:01:08] waiting for KEDA to settle at 0 (cooldown 60s)
+[05:01:45] image=ghcr.io/vbhilare11/ngs-worker:0.3.1 cpu_request=1
+[05:01:45] burst 1/3: submitting 32 jobs
+enqueued 32 jobs; queue length: 32
+[05:05:45] burst 2/3: submitting 32 jobs
+enqueued 32 jobs; queue length: 53
+[05:09:46] burst 3/3: submitting 32 jobs
+enqueued 32 jobs; queue length: 76
+[05:50:24] done: 96/96 jobs, 0 errors, makespan 2918.8s

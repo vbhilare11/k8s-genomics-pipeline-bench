@@ -1,0 +1,10 @@
+[02:22:42] E3-vke-g900-sd300 mode=keda-inflight jobs=48 bursts=3 gap=900s rep=3 -> /root/k8s-genomics-pipeline-bench/results/E3-vke-g900-sd300/keda-inflight-n48-b3-r3
+[02:22:44] waiting for KEDA (in-flight aware) to settle at 0 (cooldown 60s)
+[02:23:20] image=ghcr.io/vbhilare11/ngs-worker:0.3.1 cpu_request=1
+[02:23:20] burst 1/3: submitting 16 jobs
+enqueued 16 jobs; queue length: 16
+[02:38:21] burst 2/3: submitting 16 jobs
+enqueued 16 jobs; queue length: 16
+[02:53:21] burst 3/3: submitting 16 jobs
+enqueued 16 jobs; queue length: 16
+[03:01:20] done: 48/48 jobs, 0 errors, makespan 2279.3s
