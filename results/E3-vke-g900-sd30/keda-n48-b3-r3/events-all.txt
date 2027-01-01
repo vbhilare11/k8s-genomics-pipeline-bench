@@ -1,0 +1,107 @@
+NAMESPACE   LAST SEEN   TYPE      REASON                       OBJECT                                        MESSAGE
+ngs-bench   41m         Normal    KEDAScalersStarted           scaledobject/ngs-worker                       Scaler redis is built
+ngs-bench   10m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-dtwm6               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-dtwm6 to workers-48bb74a454b0
+ngs-bench   40m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-jlm5f               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-jlm5f to workers-b8a403774a11
+ngs-bench   56s         Normal    KEDAScaleTargetDeactivated   scaledobject/ngs-worker                       Deactivated apps/v1.Deployment ngs-bench/ngs-worker from 1 to 0
+ngs-bench   40m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-8jr2j               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-8jr2j to workers-3ef98cd964be
+ngs-bench   17m         Normal    KEDAScaleTargetDeactivated   scaledobject/ngs-worker                       Deactivated apps/v1.Deployment ngs-bench/ngs-worker from 1 to 0
+ngs-bench   26m         Normal    KEDAScaleTargetActivated     scaledobject/ngs-worker                       Scaled apps/v1.Deployment ngs-bench/ngs-worker from 0 to 1, triggered by s0-redis-ngs-jobs
+ngs-bench   26m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-4d44n               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-4d44n to workers-b67271525ce2
+ngs-bench   31m         Normal    KEDAScaleTargetDeactivated   scaledobject/ngs-worker                       Deactivated apps/v1.Deployment ngs-bench/ngs-worker from 1 to 0
+ngs-bench   41m         Normal    KEDAScaleTargetActivated     scaledobject/ngs-worker                       Scaled apps/v1.Deployment ngs-bench/ngs-worker from 0 to 1, triggered by s0-redis-ngs-jobs
+ngs-bench   41m         Normal    KEDAScalersStarted           scaledobject/ngs-worker                       Scaler redis is built
+ngs-bench   41m         Normal    ScaledObjectReady            scaledobject/ngs-worker                       ScaledObject is ready for scaling
+ngs-bench   25m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-gdx78               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-gdx78 to workers-48bb74a454b0
+ngs-bench   40m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-4d5rk               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-4d5rk to workers-48bb74a454b0
+ngs-bench   11m         Normal    KEDAScaleTargetActivated     scaledobject/ngs-worker                       Scaled apps/v1.Deployment ngs-bench/ngs-worker from 0 to 1, triggered by s0-redis-ngs-jobs
+ngs-bench   41m         Warning   ScaledObjectDeleted          scaledobject/ngs-worker                       ScaledObject was deleted
+ngs-bench   41m         Normal    KEDAScalersStopped           scaledobject/ngs-worker                       Stopped scalers watch
+ngs-bench   10m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-4nf8t               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-4nf8t to workers-b8a403774a11
+ngs-bench   43m         Normal    KEDAScaleTargetDeactivated   scaledobject/ngs-worker                       Deactivated apps/v1.Deployment ngs-bench/ngs-worker from 1 to 0
+ngs-bench   25m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-hznr8               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-hznr8 to workers-3ef98cd964be
+ngs-bench   25m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-r5ksq               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-r5ksq to workers-b8a403774a11
+ngs-bench   11m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-sdvpt               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-sdvpt to workers-b67271525ce2
+ngs-bench   10m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-z8qbf               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-z8qbf to workers-3ef98cd964be
+ngs-bench   41m         Normal    KEDAScalersStarted           scaledobject/ngs-worker                       Started scalers watch
+ngs-bench   41m         Normal    Scheduled                    pod/ngs-worker-58b59db5f8-5pw7f               Successfully assigned ngs-bench/ngs-worker-58b59db5f8-5pw7f to workers-b67271525ce2
+ngs-bench   49m         Normal    Killing                      pod/ngs-worker-58b59db5f8-4wrfm               Stopping container worker
+ngs-bench   49m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-4wrfm
+ngs-bench   49m         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-ngs-worker   New size: 3; reason: All metrics below target
+ngs-bench   47m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-v75gb
+ngs-bench   47m         Normal    Killing                      pod/ngs-worker-58b59db5f8-v75gb               Stopping container worker
+ngs-bench   47m         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-ngs-worker   New size: 2; reason: All metrics below target
+ngs-bench   47m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-59n97
+ngs-bench   47m         Normal    Killing                      pod/ngs-worker-58b59db5f8-59n97               Stopping container worker
+ngs-bench   47m         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-ngs-worker   New size: 1; reason: All metrics below target
+ngs-bench   43m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-qdt7f
+ngs-bench   43m         Normal    Killing                      pod/ngs-worker-58b59db5f8-qdt7f               Stopping container worker
+ngs-bench   41m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-5pw7f
+ngs-bench   41m         Normal    Started                      pod/ngs-worker-58b59db5f8-5pw7f               Container started
+ngs-bench   41m         Normal    Created                      pod/ngs-worker-58b59db5f8-5pw7f               Container created
+ngs-bench   41m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-5pw7f               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench   40m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-8jr2j
+ngs-bench   40m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-jlm5f
+ngs-bench   40m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-4d5rk
+ngs-bench   40m         Normal    Created                      pod/ngs-worker-58b59db5f8-4d5rk               Container created
+ngs-bench   40m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-4d5rk               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench   40m         Normal    Started                      pod/ngs-worker-58b59db5f8-4d5rk               Container started
+ngs-bench   40m         Normal    Created                      pod/ngs-worker-58b59db5f8-8jr2j               Container created
+ngs-bench   40m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-8jr2j               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench   40m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-jlm5f               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench   40m         Normal    Created                      pod/ngs-worker-58b59db5f8-jlm5f               Container created
+ngs-bench   40m         Normal    Started                      pod/ngs-worker-58b59db5f8-jlm5f               Container started
+ngs-bench   40m         Normal    Started                      pod/ngs-worker-58b59db5f8-8jr2j               Container started
+ngs-bench   36m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-5pw7f
+ngs-bench   36m         Normal    Killing                      pod/ngs-worker-58b59db5f8-5pw7f               Stopping container worker
+ngs-bench   36m         Normal    Killing                      pod/ngs-worker-58b59db5f8-4d5rk               Stopping container worker
+ngs-bench   34m         Normal    Killing                      pod/ngs-worker-58b59db5f8-jlm5f               Stopping container worker
+ngs-bench   31m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-8jr2j
+ngs-bench   31m         Normal    Killing                      pod/ngs-worker-58b59db5f8-8jr2j               Stopping container worker
+ngs-bench   26m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-4d44n
+ngs-bench   26m         Normal    Created                      pod/ngs-worker-58b59db5f8-4d44n               Container created
+ngs-bench   26m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-4d44n               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench   26m         Normal    Started                      pod/ngs-worker-58b59db5f8-4d44n               Container started
+ngs-bench   25m         Normal    Created                      pod/ngs-worker-58b59db5f8-r5ksq               Container created
+ngs-bench   25m         Normal    Created                      pod/ngs-worker-58b59db5f8-hznr8               Container created
+ngs-bench   25m         Normal    Started                      pod/ngs-worker-58b59db5f8-gdx78               Container started
+ngs-bench   25m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-r5ksq               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench   25m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-gdx78               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench   25m         Normal    Started                      pod/ngs-worker-58b59db5f8-r5ksq               Container started
+ngs-bench   25m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-hznr8               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench   25m         Normal    Created                      pod/ngs-worker-58b59db5f8-gdx78               Container created
+ngs-bench   25m         Normal    Started                      pod/ngs-worker-58b59db5f8-hznr8               Container started
+ngs-bench   21m         Normal    Killing                      pod/ngs-worker-58b59db5f8-hznr8               Stopping container worker
+ngs-bench   21m         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-hznr8
+ngs-bench   21m         Normal    Killing                      pod/ngs-worker-58b59db5f8-4d44n               Stopping container worker
+ngs-bench   19m         Normal    Killing                      pod/ngs-worker-58b59db5f8-gdx78               Stopping container worker
+ngs-bench   17m         Normal    Killing                      pod/ngs-worker-58b59db5f8-r5ksq               Stopping container worker
+ngs-bench   11m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-sdvpt
+ngs-bench   11m         Normal    ScalingReplicaSet            deployment/ngs-worker                         Scaled up replica set ngs-worker-58b59db5f8 from 0 to 1
+ngs-bench   11m         Normal    Started                      pod/ngs-worker-58b59db5f8-sdvpt               Container started
+ngs-bench   11m         Normal    Created                      pod/ngs-worker-58b59db5f8-sdvpt               Container created
+ngs-bench   11m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-sdvpt               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench   10m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-z8qbf               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench   10m         Normal    ScalingReplicaSet            deployment/ngs-worker                         Scaled up replica set ngs-worker-58b59db5f8 from 1 to 4
+ngs-bench   10m         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-ngs-worker   New size: 4; reason: external metric s0-redis-ngs-jobs(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ngs-worker,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+ngs-bench   10m         Normal    SuccessfulCreate             replicaset/ngs-worker-58b59db5f8              Created pod: ngs-worker-58b59db5f8-dtwm6
+ngs-bench   10m         Normal    Created                      pod/ngs-worker-58b59db5f8-z8qbf               Container created
+ngs-bench   10m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-dtwm6               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench   10m         Normal    Created                      pod/ngs-worker-58b59db5f8-4nf8t               Container created
+ngs-bench   10m         Normal    Pulled                       pod/ngs-worker-58b59db5f8-4nf8t               Container image "ghcr.io/vbhilare11/ngs-worker:0.3.1" already present on machine and can be accessed by the pod
+ngs-bench   10m         Normal    Started                      pod/ngs-worker-58b59db5f8-dtwm6               Container started
+ngs-bench   10m         Normal    Created                      pod/ngs-worker-58b59db5f8-dtwm6               Container created
+ngs-bench   10m         Normal    Started                      pod/ngs-worker-58b59db5f8-4nf8t               Container started
+ngs-bench   10m         Normal    Started                      pod/ngs-worker-58b59db5f8-z8qbf               Container started
+ngs-bench   6m54s       Normal    Killing                      pod/ngs-worker-58b59db5f8-4nf8t               Stopping container worker
+ngs-bench   6m54s       Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-4nf8t
+ngs-bench   6m54s       Normal    ScalingReplicaSet            deployment/ngs-worker                         Scaled down replica set ngs-worker-58b59db5f8 from 4 to 3
+ngs-bench   6m54s       Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-ngs-worker   New size: 3; reason: All metrics below target
+ngs-bench   6m39s       Normal    ScalingReplicaSet            deployment/ngs-worker                         Scaled down replica set ngs-worker-58b59db5f8 from 3 to 2
+ngs-bench   6m39s       Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-ngs-worker   New size: 2; reason: All metrics below target
+ngs-bench   6m39s       Normal    Killing                      pod/ngs-worker-58b59db5f8-dtwm6               Stopping container worker
+ngs-bench   4m39s       Normal    ScalingReplicaSet            deployment/ngs-worker                         Scaled down replica set ngs-worker-58b59db5f8 from 2 to 1
+ngs-bench   4m39s       Normal    Killing                      pod/ngs-worker-58b59db5f8-sdvpt               Stopping container worker
+ngs-bench   4m39s       Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-ngs-worker   New size: 1; reason: All metrics below target
+ngs-bench   57s         Normal    SuccessfulDelete             replicaset/ngs-worker-58b59db5f8              Deleted pod: ngs-worker-58b59db5f8-z8qbf
+ngs-bench   57s         Normal    Killing                      pod/ngs-worker-58b59db5f8-z8qbf               Stopping container worker
+ngs-bench   57s         Normal    ScalingReplicaSet            deployment/ngs-worker                         Scaled down replica set ngs-worker-58b59db5f8 from 1 to 0
